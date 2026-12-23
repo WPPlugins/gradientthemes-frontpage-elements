@@ -1,0 +1,753 @@
+/**
+ * Horizon Store - Built-In Wishlist & Product Compare Styles
+ * Matches the theme's organic design tokens (--tb-primary-color, --tb-secondary-color,
+ * --tb-surface-color, --tb-bg-color, --tb-radius, --tb-shadow-warm).
+ */
+
+/* ==========================================================================
+   1. Header Utility Count Badges (Wishlist & Compare)
+   ========================================================================== */
+.tb-utility-count-badge {
+	background-color: var(--tb-primary-color, #83b834);
+	color: #ffffff;
+	font-size: 0.72rem;
+	font-weight: 700;
+	min-width: 20px;
+	height: 20px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 5px;
+	line-height: 1;
+	transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.woo-utility-link:hover .tb-utility-count-badge {
+	background-color: var(--tb-secondary-color, #C66D51);
+	color: #ffffff;
+}
+
+.site-header.tb-header-btns--icon .woo-utility-link .tb-utility-count-badge,
+.header-row-3.tb-header-btns--icon .woo-utility-link .tb-utility-count-badge {
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	min-width: 19px;
+	height: 19px;
+	font-size: 0.68rem;
+	box-shadow: 0 2px 6px rgba(var(--tb-text-rgb, 58, 50, 43), 0.18);
+}
+
+.header-row-3.tb-header-btns--icon .header-woo-utilities {
+	gap: 0.7rem;
+}
+
+.tb-utility-count-badge.is-empty {
+	opacity: 0.65;
+}
+
+/* ==========================================================================
+   2. Product Card & Single Product Wishlist / Compare Buttons
+   ========================================================================== */
+.tb-pcard__icons .tb-icon-btn:nth-child(3) {
+	transition-delay: 0.1s;
+}
+
+.tb-pcard:hover .tb-pcard__icons .tb-icon-btn,
+.tb-pcard:focus-within .tb-pcard__icons .tb-icon-btn,
+.tb-pcard__icons .tb-wishlist-toggle.is-active,
+.tb-pcard__icons .tb-compare-toggle.is-active {
+	opacity: 1;
+	transform: none;
+}
+
+.tb-compare-toggle.is-active,
+.tb-compare-toggle.is-active:hover {
+	color: #ffffff;
+	background-color: var(--tb-primary-color, #83b834);
+}
+
+.tb-wishlist-toggle:focus-visible,
+.tb-compare-toggle:focus-visible,
+.tb-wishlist-remove:focus-visible,
+.tb-compare-remove:focus-visible {
+	outline: 2px solid var(--tb-secondary-color, #C66D51);
+	outline-offset: 2px;
+}
+
+.tb-compare-toggle.is-pulse {
+	animation: tbPulse 0.4s ease;
+}
+
+/* Single Product Page Action Buttons */
+.tb-single-product-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1.25rem 0 1.5rem;
+}
+
+.tb-single-product-actions .tb-single-action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.6rem 1.2rem;
+	border-radius: var(--tb-btn-radius, 50px) !important;
+	border: 1px solid rgba(var(--tb-text-rgb, 58, 50, 43), 0.14);
+	background-color: var(--tb-bg-color, #FBFBF9);
+	color: var(--tb-text-color, #3A322B);
+	font-size: 0.88rem;
+	font-weight: 600;
+	cursor: pointer;
+	transform: none;
+	box-shadow: none;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tb-single-product-actions .tb-single-action-btn .tb-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.tb-single-product-actions .tb-single-action-btn:hover,
+.tb-single-product-actions .tb-single-action-btn:focus-visible {
+	background-color: var(--tb-secondary-color, #333E48);
+	border-color: var(--tb-secondary-color, #333E48);
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+.tb-single-product-actions .tb-single-action-btn.tb-wishlist-toggle.is-active {
+	background-color: rgba(var(--tb-secondary-rgb, 198, 109, 81), 0.12);
+	border-color: var(--tb-secondary-color, #C66D51);
+	color: var(--tb-secondary-color, #C66D51);
+}
+
+.tb-single-product-actions .tb-single-action-btn.tb-compare-toggle.is-active {
+	background-color: rgba(var(--tb-primary-rgb, 131, 184, 52), 0.16);
+	border-color: var(--tb-primary-color, #83b834);
+	color: var(--tb-text-color, #3A322B);
+}
+
+.tb-single-product-actions .tb-single-action-btn.tb-wishlist-toggle.is-active:hover,
+.tb-single-product-actions .tb-single-action-btn.tb-wishlist-toggle.is-active:focus-visible,
+.tb-single-product-actions .tb-single-action-btn.tb-compare-toggle.is-active:hover,
+.tb-single-product-actions .tb-single-action-btn.tb-compare-toggle.is-active:focus-visible {
+	background-color: var(--tb-secondary-color, #333E48);
+	border-color: var(--tb-secondary-color, #333E48);
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. Accessible Toast Notifications
+   ========================================================================== */
+.tb-wc-toast-region {
+	position: fixed;
+	bottom: 1.5rem;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 100020;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	pointer-events: none;
+}
+
+.tb-wc-toast {
+	background-color: var(--tb-footer-bg, #2E2925);
+	color: var(--tb-footer-text, #EAE4DC);
+	padding: 0.7rem 1.35rem;
+	border-radius: 999px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	opacity: 0;
+	transform: translateY(12px);
+	transition: opacity 0.24s ease, transform 0.24s ease;
+	pointer-events: auto;
+	white-space: nowrap;
+}
+
+.tb-wc-toast.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.tb-wc-toast--warning {
+	background-color: var(--tb-secondary-color, #C66D51);
+	color: #ffffff;
+}
+
+/* ==========================================================================
+   4. Shared Wishlist & Compare Page States (Loading, Empty, Stock Badges)
+   ========================================================================== */
+.tb-wc-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 280px;
+}
+
+.tb-wc-empty {
+	text-align: center;
+	padding: 3.5rem 1.5rem;
+	max-width: 560px;
+	margin: 1rem auto;
+}
+
+.tb-wc-empty__icon {
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background-color: rgba(var(--tb-primary-rgb, 131, 184, 52), 0.12);
+	color: var(--tb-primary-color, #83b834);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1.15rem;
+}
+
+.tb-wc-empty__icon .tb-icon {
+	width: 28px;
+	height: 28px;
+}
+
+.tb-wc-empty__title {
+	font-size: 1.5rem;
+	margin-bottom: 0.5rem;
+}
+
+.tb-wc-empty__text {
+	color: var(--tb-muted-text, #6B5E53);
+	margin-bottom: 1.5rem;
+}
+
+.tb-stock-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.25rem 0.75rem;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 600;
+}
+
+.tb-stock-badge.is-in-stock {
+	background-color: rgba(var(--tb-primary-rgb, 131, 184, 52), 0.14);
+	color: var(--tb-primary-color, #83b834);
+}
+
+.tb-stock-badge.is-out-of-stock {
+	background-color: rgba(var(--tb-secondary-rgb, 198, 109, 81), 0.14);
+	color: var(--tb-secondary-color, #C66D51);
+}
+
+/* ==========================================================================
+   5. Wishlist Page Table
+   ========================================================================== */
+.tb-wishlist-header,
+.tb-compare-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.tb-wishlist-summary,
+.tb-compare-summary {
+	margin: 0;
+	font-weight: 600;
+	color: var(--tb-muted-text, #6B5E53);
+}
+
+.tb-wishlist-header__actions,
+.tb-compare-header__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.tb-wishlist-header__actions .tb-btn,
+.tb-compare-header__actions .tb-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	height: 44px;
+	min-height: 44px;
+	padding: 0 1.45rem;
+	font-size: 0.925rem;
+	font-weight: 600;
+	line-height: 1;
+	box-sizing: border-box;
+	border: 1.5px solid transparent;
+}
+
+.tb-wishlist-header__actions .tb-btn-outline,
+.tb-compare-header__actions .tb-btn-outline {
+	background-color: transparent;
+	border-color: var(--tb-primary-color, #83b834);
+	color: var(--tb-primary-color, #83b834);
+	box-shadow: none;
+}
+
+.tb-wishlist-header__actions .tb-btn-outline:hover,
+.tb-wishlist-header__actions .tb-btn-outline:focus-visible,
+.tb-compare-header__actions .tb-btn-outline:hover,
+.tb-compare-header__actions .tb-btn-outline:focus-visible {
+	background-color: var(--tb-primary-color, #83b834);
+	border-color: var(--tb-primary-color, #83b834);
+	color: #ffffff;
+}
+
+.tb-wishlist-table-wrap {
+	padding: 0;
+	overflow: hidden;
+}
+
+.tb-wishlist-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 0;
+}
+
+.tb-wishlist-table th,
+.tb-wishlist-table td {
+	padding: 1.1rem 1.25rem;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom: 1px solid rgba(var(--tb-text-rgb, 58, 50, 43), 0.08);
+}
+
+.tb-wishlist-table thead th {
+	background-color: var(--tb-bg-color, #FBFBF9);
+	font-size: 0.82rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--tb-muted-text, #6B5E53);
+}
+
+.tb-wishlist-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.tb-wl-col-remove {
+	width: 48px;
+	text-align: center !important;
+}
+
+.tb-wl-col-thumb {
+	width: 88px;
+}
+
+.tb-wishlist-thumb {
+	width: 68px;
+	height: 68px;
+	object-fit: cover;
+	border-radius: calc(var(--tb-radius, 18px) * 0.5);
+}
+
+.tb-wishlist-product-name {
+	font-family: var(--tb-font-serif, 'Lora', Georgia, serif);
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--tb-text-color, #3A322B);
+	display: inline-block;
+	margin-bottom: 0.2rem;
+}
+
+.tb-wishlist-product-name:hover {
+	color: var(--tb-primary-color, #83b834);
+}
+
+.tb-wl-col-price {
+	font-weight: 700;
+	color: var(--tb-text-color, #3A322B);
+}
+
+.tb-wl-col-price del {
+	color: var(--tb-muted-text, #6B5E53);
+	font-weight: 400;
+	margin-right: 0.3rem;
+}
+
+.tb-wl-col-price ins {
+	text-decoration: none;
+	color: var(--tb-text-color, #3A322B);
+}
+
+.tb-wishlist-remove,
+.tb-compare-remove {
+	width: 34px;
+	height: 34px;
+	border-radius: var(--tb-btn-radius, 50px) !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--tb-bg-color, #FBFBF9);
+	color: var(--tb-muted-text, #6B5E53);
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tb-wishlist-remove:hover,
+.tb-compare-remove:hover {
+	background-color: var(--tb-secondary-color, #C66D51);
+	color: #ffffff;
+}
+
+.tb-wishlist-remove .tb-icon,
+.tb-compare-remove .tb-icon {
+	width: 16px;
+	height: 16px;
+}
+
+@media (max-width: 767px) {
+	.tb-wishlist-table thead {
+		display: none;
+	}
+
+	.tb-wishlist-table,
+	.tb-wishlist-table tbody,
+	.tb-wishlist-table tr,
+	.tb-wishlist-table td {
+		display: block;
+		width: 100%;
+	}
+
+	.tb-wishlist-row {
+		position: relative;
+		padding: 1.15rem;
+		border-bottom: 1px solid rgba(var(--tb-text-rgb, 58, 50, 43), 0.1);
+	}
+
+	.tb-wishlist-table td {
+		padding: 0.35rem 0;
+		border: 0;
+	}
+
+	.tb-wishlist-table td.tb-wl-col-remove {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		width: auto;
+		padding: 0;
+	}
+}
+
+/* ==========================================================================
+   6. Compare Page Responsive Table (Sticky First Column on Mobile)
+   ========================================================================== */
+.tb-compare-header__left {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+}
+
+.tb-compare-diff-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+	user-select: none;
+	padding: 0.4rem 0.9rem;
+	background-color: var(--tb-surface-color, #FFFFFF);
+	border: 1px solid rgba(var(--tb-text-rgb, 58, 50, 43), 0.12);
+	border-radius: var(--tb-btn-radius, 50px);
+}
+
+.tb-compare-diff-toggle input {
+	accent-color: var(--tb-primary-color, #83b834);
+	width: 16px;
+	height: 16px;
+	cursor: pointer;
+}
+
+.tb-compare-table-outer {
+	padding: 0;
+	overflow: hidden;
+}
+
+.tb-compare-table-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	width: 100%;
+}
+
+.tb-compare-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	min-width: 640px;
+}
+
+.tb-compare-table th,
+.tb-compare-table td {
+	padding: 1rem 1.25rem;
+	border-bottom: 1px solid rgba(var(--tb-text-rgb, 58, 50, 43), 0.08);
+	border-right: 1px solid rgba(var(--tb-text-rgb, 58, 50, 43), 0.06);
+	vertical-align: top;
+	text-align: left;
+}
+
+.tb-compare-table tr > :last-child {
+	border-right: 0;
+}
+
+.tb-compare-table tfoot td,
+.tb-compare-table tfoot th {
+	border-bottom: 0;
+}
+
+/* Sticky first column for mobile & horizontal scroll */
+.tb-compare-feature-col {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+	width: 180px;
+	min-width: 160px;
+	max-width: 200px;
+	background-color: var(--tb-bg-color, #FBFBF9);
+	font-weight: 700;
+	font-size: 0.88rem;
+	color: var(--tb-text-color, #3A322B);
+	box-shadow: 2px 0 8px rgba(var(--tb-text-rgb, 58, 50, 43), 0.04);
+}
+
+.tb-compare-product-col {
+	min-width: 230px;
+	max-width: 300px;
+	background-color: var(--tb-surface-color, #FFFFFF);
+}
+
+/* Highlight rows where values differ */
+.tb-compare-row.is-different .tb-compare-product-col {
+	background-color: rgba(var(--tb-primary-rgb, 131, 184, 52), 0.06);
+}
+
+.tb-compare-row.is-different .tb-compare-feature-col {
+	border-left: 3px solid var(--tb-secondary-color, #C66D51);
+}
+
+/* Toggle: Show only differences */
+.tb-compare-table--only-diff tbody .tb-compare-row.is-same {
+	display: none;
+}
+
+.tb-compare-product-head {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 0.65rem;
+	padding-top: 0.5rem;
+}
+
+.tb-compare-product-head .tb-compare-remove {
+	position: absolute;
+	top: -0.25rem;
+	right: -0.25rem;
+}
+
+.tb-compare-thumb {
+	width: 120px;
+	height: 120px;
+	object-fit: cover;
+	border-radius: calc(var(--tb-radius, 18px) * 0.65);
+}
+
+.tb-compare-product-title {
+	font-size: 1.02rem;
+	margin: 0;
+}
+
+.tb-compare-product-title a {
+	color: var(--tb-text-color, #3A322B);
+}
+
+.tb-compare-product-title a:hover {
+	color: var(--tb-primary-color, #83b834);
+}
+
+.tb-compare-row--price .tb-compare-product-col {
+	font-weight: 700;
+	color: var(--tb-text-color, #3A322B);
+	font-size: 1.05rem;
+}
+
+.tb-compare-row--price del {
+	color: var(--tb-muted-text, #6B5E53);
+	font-weight: 400;
+	margin-right: 0.3rem;
+}
+
+.tb-compare-row--price ins {
+	text-decoration: none;
+	color: var(--tb-text-color, #3A322B);
+}
+
+.tb-compare-na {
+	color: var(--tb-muted-text, #6B5E53);
+	opacity: 0.6;
+}
+
+/* ==========================================================================
+   7. Floating Compare Bar (Bottom of Screen when 2+ Products Selected)
+   ========================================================================== */
+.tb-compare-bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 9995;
+	background-color: var(--tb-footer-bg, #2E2925);
+	color: var(--tb-footer-text, #EAE4DC);
+	box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 0.42rem 0;
+	transform: translateY(100%);
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tb-compare-bar.is-visible {
+	transform: translateY(0);
+}
+
+.tb-compare-bar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.tb-compare-bar__info {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+
+.tb-compare-bar__icon .tb-icon {
+	width: 20px;
+	height: 20px;
+	color: var(--tb-secondary-color, #C66D51);
+}
+
+.tb-compare-bar__thumbs {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	overflow-x: auto;
+	flex: 1;
+	padding: 0.2rem 0;
+}
+
+.tb-compare-bar__item {
+	position: relative;
+	width: 36px;
+	height: 36px;
+	flex: 0 0 36px;
+	border-radius: 7px;
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tb-compare-bar__thumb {
+	width: 36px;
+	height: 36px;
+	object-fit: cover;
+	border-radius: 7px;
+	display: block;
+}
+
+.tb-compare-bar__thumb--placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.7rem;
+	color: #ffffff;
+}
+
+.tb-compare-bar__remove,
+.tb-compare-bar__remove:hover {
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	width: 18px;
+	height: 18px;
+	border-radius: var(--tb-btn-radius, 50px) !important;
+	background-color: var(--tb-secondary-color, #C66D51);
+	color: #ffffff;
+	font-size: 0.75rem;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.tb-compare-bar__actions {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.tb-compare-bar__clear,
+.tb-compare-bar__clear:hover {
+	color: var(--tb-footer-text, #EAE4DC);
+	font-size: 0.85rem;
+	text-decoration: underline;
+	opacity: 0.85;
+	cursor: pointer;
+}
+
+.tb-compare-bar__clear:hover {
+	opacity: 1;
+}
+
+.tb-compare-bar__dismiss,
+.tb-compare-bar__dismiss:hover {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: var(--tb-btn-radius, 50px) !important;
+	color: var(--tb-footer-text, #EAE4DC);
+	opacity: 0.8;
+	cursor: pointer;
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.tb-compare-bar__dismiss:hover {
+	background-color: rgba(255, 255, 255, 0.14);
+	opacity: 1;
+}
+
+@media (max-width: 600px) {
+	.tb-compare-feature-col {
+		width: 130px;
+		min-width: 130px;
+		font-size: 0.82rem;
+		padding: 0.75rem;
+	}
+
+	.tb-compare-product-col {
+		min-width: 185px;
+		padding: 0.75rem;
+	}
+}

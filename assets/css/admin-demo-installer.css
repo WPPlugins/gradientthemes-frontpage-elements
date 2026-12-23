@@ -1,0 +1,529 @@
+/**
+ * Gradient Front Page Elements - Demo Installer Admin Styles
+ */
+.gt-demo-wrap {
+	max-width: 1220px;
+	margin-top: 20px;
+}
+
+.gt-demo-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	margin-bottom: 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.gt-demo-header__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.gt-demo-export-btn {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+}
+
+.gt-demo-export-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 16px;
+}
+
+.gt-demo-header h1 {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 24px;
+	font-weight: 700;
+	color: #1d2327;
+}
+
+.gt-demo-subtitle {
+	margin: 0;
+	color: #50575e;
+	font-size: 14px;
+}
+
+/* WooCommerce Prerequisite Notice */
+.gt-demo-woo-notice {
+	margin: 0 0 24px !important;
+	padding: 14px 18px !important;
+}
+
+.gt-demo-woo-notice__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+}
+
+.gt-demo-woo-notice__title {
+	margin: 0 0 4px !important;
+	font-size: 14px;
+}
+
+.gt-demo-woo-notice__desc {
+	margin: 0 !important;
+	color: #50575e;
+}
+
+.gt-demo-woo-notice__feedback {
+	margin: 10px 0 0 !important;
+	font-size: 13px;
+	color: #b32d2e;
+}
+
+.gt-demo-woo-notice__feedback.is-success {
+	color: #1e6b34;
+	font-weight: 600;
+}
+
+/* Custom Demo ZIP Uploader Card */
+.gt-demo-upload-card {
+	padding: 20px 24px;
+	margin-bottom: 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.gt-demo-upload-card__info h2 {
+	margin: 0 0 6px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.gt-demo-upload-card__info p {
+	margin: 0 0 14px;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.gt-demo-upload-card__form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.gt-demo-dropzone {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1 1 320px;
+	padding: 12px 16px;
+	border: 2px dashed #c3c4c7;
+	border-radius: 6px;
+	background: #f9fafb;
+	color: #3c434a;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gt-demo-dropzone:hover,
+.gt-demo-dropzone.is-dragover {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+
+.gt-demo-dropzone .dashicons {
+	color: #2271b1;
+}
+
+.gt-demo-dropzone input[type="file"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.gt-demo-upload-card__feedback {
+	margin: 10px 0 0;
+	font-size: 13px;
+	color: #b32d2e;
+}
+
+/* Grid */
+.gt-demo-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+	gap: 24px;
+}
+
+.gt-demo-card {
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.gt-demo-card:hover {
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+	transform: translateY(-2px);
+}
+
+.gt-demo-card__media {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	background: #f6f7f7;
+	border-bottom: 1px solid #e2e4e7;
+	overflow: hidden;
+}
+
+.gt-demo-pro-badge {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+	color: #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.gt-demo-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+}
+
+.gt-demo-card__placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: 100%;
+	padding: 20px;
+	text-align: center;
+	color: #646970;
+	background: linear-gradient(135deg, #f6f7f7 0%, #eaecef 100%);
+}
+
+.gt-demo-card__placeholder .dashicons {
+	width: 40px;
+	height: 40px;
+	font-size: 40px;
+	color: #8c8f94;
+}
+
+.gt-demo-card__placeholder-title {
+	font-size: 15px;
+	font-weight: 600;
+	color: #3c434a;
+}
+
+.gt-demo-card__body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 18px 20px 20px;
+}
+
+.gt-demo-card__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.gt-demo-card__head h2 {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.gt-demo-card__slug {
+	font-size: 11px;
+	padding: 2px 7px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.gt-demo-card__desc {
+	margin: 0 0 12px;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.gt-demo-card__files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 16px;
+}
+
+.gt-file-badge {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	background: #edfaef;
+	color: #1e6b34;
+	border: 1px solid #b8e6bf;
+}
+
+.gt-file-badge--empty {
+	background: #fcf9e8;
+	color: #8a5300;
+	border-color: #f0d88a;
+}
+
+.gt-demo-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: auto;
+}
+
+.gt-demo-card__actions .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 16px;
+	line-height: 1;
+	font-size: 13px;
+	font-weight: 500;
+	border-radius: 4px;
+	box-sizing: border-box;
+	margin: 0;
+}
+
+.gt-demo-preview-btn__icon,
+.gt-demo-pro-btn__icon {
+	display: block;
+	flex-shrink: 0;
+	width: 15px;
+	height: 15px;
+}
+
+.wp-core-ui .gt-demo-card__actions .gt-demo-pro-btn {
+	background: #d97706;
+	border-color: #b45309;
+	color: #fff;
+}
+
+.wp-core-ui .gt-demo-card__actions .gt-demo-pro-btn:hover,
+.wp-core-ui .gt-demo-card__actions .gt-demo-pro-btn:focus {
+	background: #b45309;
+	border-color: #92400e;
+	color: #fff;
+}
+
+/* Modal */
+.gt-demo-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.gt-demo-modal[hidden] {
+	display: none;
+}
+
+.gt-demo-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.55);
+}
+
+.gt-demo-modal__dialog {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 520px;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+	overflow: hidden;
+}
+
+.gt-demo-modal__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.gt-demo-modal__header h2 {
+	margin: 0;
+	font-size: 18px;
+	color: #1d2327;
+}
+
+.gt-demo-modal__close {
+	background: none;
+	border: none;
+	font-size: 24px;
+	line-height: 1;
+	color: #646970;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.gt-demo-modal__close:hover {
+	color: #1d2327;
+}
+
+.gt-demo-modal__body {
+	padding: 18px 20px;
+}
+
+.gt-demo-modal__note {
+	margin: 0 0 14px;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.gt-demo-checklist {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.gt-demo-checklist li {
+	padding: 10px 12px;
+	margin-bottom: 8px;
+	border: 1px solid #e2e4e7;
+	border-radius: 6px;
+	background: #f9fafb;
+}
+
+.gt-demo-checklist label {
+	display: block;
+	cursor: pointer;
+}
+
+.gt-demo-checklist strong {
+	margin-left: 6px;
+	color: #1d2327;
+}
+
+.gt-demo-checklist span {
+	display: block;
+	margin: 3px 0 0 24px;
+	font-size: 12px;
+	color: #646970;
+}
+
+.gt-demo-modal__complete {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 14px;
+	padding: 11px 14px;
+	border-left: 4px solid #00a32a;
+	border-radius: 4px;
+	background: #edfaef;
+	color: #1e6b34;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.gt-demo-modal__complete[hidden] {
+	display: none;
+}
+
+.gt-demo-modal__complete .dashicons {
+	color: #00a32a;
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.gt-progress-bar {
+	height: 10px;
+	border-radius: 999px;
+	background: #e2e4e7;
+	overflow: hidden;
+	margin-bottom: 14px;
+}
+
+.gt-progress-bar[hidden] {
+	display: none;
+}
+
+.gt-progress-bar__fill {
+	height: 100%;
+	background: #2271b1;
+	transition: width 0.3s ease;
+}
+
+.gt-progress-log {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+}
+
+.gt-progress-log li {
+	padding: 5px 0;
+	color: #3c434a;
+}
+
+.gt-progress-log li.is-done {
+	color: #1e6b34;
+	font-weight: 500;
+}
+
+.gt-demo-modal__error {
+	margin: 12px 0 0;
+	padding: 10px 12px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+	color: #8a1f21;
+	font-size: 13px;
+}
+
+.gt-demo-modal__footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 14px 20px;
+	border-top: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
