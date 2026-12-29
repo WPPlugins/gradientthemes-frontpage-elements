@@ -47,13 +47,7 @@ function gradientthemes_fpe_testi_defaults() {
 		'overlay_opacity' => 45,
 		'bg_color'        => '',
 		'card_bg'         => '',
-		'card_border'     => '',
-		'quote_color'     => '',
-		'name_color'      => '',
-		'role_color'      => '',
-		'star_color'      => '',
-		'icon_color'      => '',
-		'nav_color'       => '',
+		'text_color'      => '',
 		'padding_top'     => 36,
 		'padding_bottom'  => 36,
 	);
@@ -529,15 +523,9 @@ function gradientthemes_fpe_testi_customize_register( $wpc ) {
 
 	// Colors.
 	$colors = array(
-		'bg_color'    => __( 'Section Background', 'gradientthemes-frontpage-elements' ),
-		'card_bg'     => __( 'Card Background', 'gradientthemes-frontpage-elements' ),
-		'card_border' => __( 'Card Border', 'gradientthemes-frontpage-elements' ),
-		'quote_color' => __( 'Quote Text', 'gradientthemes-frontpage-elements' ),
-		'name_color'  => __( 'Customer Name', 'gradientthemes-frontpage-elements' ),
-		'role_color'  => __( 'Role / Location', 'gradientthemes-frontpage-elements' ),
-		'star_color'  => __( 'Star Color', 'gradientthemes-frontpage-elements' ),
-		'icon_color'  => __( 'Quote Icon', 'gradientthemes-frontpage-elements' ),
-		'nav_color'   => __( 'Arrows & Dots', 'gradientthemes-frontpage-elements' ),
+		'bg_color'   => __( 'Section Background', 'gradientthemes-frontpage-elements' ),
+		'card_bg'    => __( 'Card Background', 'gradientthemes-frontpage-elements' ),
+		'text_color' => __( 'Text Color', 'gradientthemes-frontpage-elements' ),
 	);
 	foreach ( $colors as $key => $label ) {
 		$id = 'tb_hs_testi_' . $key;
@@ -583,16 +571,26 @@ function gradientthemes_fpe_testi_customize_register( $wpc ) {
 	}
 
 	if ( isset( $wpc->selective_refresh ) ) {
-		$wpc->selective_refresh->add_partial(
-			'tb_home_testimonials_render',
-			array(
-				'selector'            => '#tb-testimonials-partial',
-				'settings'            => gradientthemes_fpe_testi_setting_ids(),
-				'container_inclusive' => false,
-				'render_callback'     => 'gradientthemes_fpe_testi_render',
-				'fallback_refresh'    => true,
+		$partial_settings = array_values(
+			array_filter(
+				gradientthemes_fpe_testi_setting_ids(),
+				static function ( $setting_id ) use ( $wpc ) {
+					return null !== $wpc->get_setting( $setting_id );
+				}
 			)
 		);
+		if ( ! empty( $partial_settings ) ) {
+			$wpc->selective_refresh->add_partial(
+				'tb_home_testimonials_render',
+				array(
+					'selector'            => '#tb-testimonials-partial',
+					'settings'            => $partial_settings,
+					'container_inclusive' => false,
+					'render_callback'     => 'gradientthemes_fpe_testi_render',
+					'fallback_refresh'    => true,
+				)
+			);
+		}
 	}
 }
 add_action( 'customize_register', 'gradientthemes_fpe_testi_customize_register', 25 );

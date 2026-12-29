@@ -24,7 +24,7 @@ if ( ! class_exists( 'WooCommerce' ) ) {
  *
  * @return array
  */
-function horizon_store_sp_defaults() {
+function gradientthemes_fpe_sp_defaults() {
 	return array(
 		'tb_sp_sidebar'             => 'none',
 		'tb_sp_gallery_layout'      => 'bottom',
@@ -65,7 +65,7 @@ function horizon_store_sp_defaults() {
  *
  * @return array
  */
-function horizon_store_sp_pro_keys() {
+function gradientthemes_fpe_sp_pro_keys() {
 	return array(
 		'tb_sp_low_stock_bar',
 		'tb_sp_low_stock_threshold',
@@ -97,8 +97,8 @@ function horizon_store_sp_pro_keys() {
  * @param string $key Setting ID.
  * @return mixed
  */
-function horizon_store_sp_option( $key ) {
-	$defaults = horizon_store_sp_defaults();
+function gradientthemes_fpe_sp_option( $key ) {
+	$defaults = gradientthemes_fpe_sp_defaults();
 	$default  = isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 	return get_theme_mod( $key, $default );
 }
@@ -109,7 +109,7 @@ function horizon_store_sp_option( $key ) {
  * @param mixed $val Raw value.
  * @return bool
  */
-function horizon_store_sp_sanitize_bool( $val ) {
+function gradientthemes_fpe_sp_sanitize_bool( $val ) {
 	return ! empty( $val );
 }
 
@@ -119,7 +119,7 @@ function horizon_store_sp_sanitize_bool( $val ) {
  * @param string $val Raw value.
  * @return string
  */
-function horizon_store_sp_sanitize_sidebar( $val ) {
+function gradientthemes_fpe_sp_sanitize_sidebar( $val ) {
 	return in_array( $val, array( 'none', 'left', 'right' ), true ) ? $val : 'none';
 }
 
@@ -129,7 +129,7 @@ function horizon_store_sp_sanitize_sidebar( $val ) {
  * @param string $val Raw value.
  * @return string
  */
-function horizon_store_sp_sanitize_gallery_layout( $val ) {
+function gradientthemes_fpe_sp_sanitize_gallery_layout( $val ) {
 	return in_array( $val, array( 'bottom', 'left', 'grid' ), true ) ? $val : 'bottom';
 }
 
@@ -139,7 +139,7 @@ function horizon_store_sp_sanitize_gallery_layout( $val ) {
  * @param string $val Raw value.
  * @return string
  */
-function horizon_store_sp_sanitize_gallery_ratio( $val ) {
+function gradientthemes_fpe_sp_sanitize_gallery_ratio( $val ) {
 	return in_array( (string) $val, array( '45', '50', '55', '60' ), true ) ? (string) $val : '50';
 }
 
@@ -149,7 +149,7 @@ function horizon_store_sp_sanitize_gallery_ratio( $val ) {
  * @param string $val Raw value.
  * @return string
  */
-function horizon_store_sp_sanitize_pos( $val ) {
+function gradientthemes_fpe_sp_sanitize_pos( $val ) {
 	return in_array( $val, array( 'bottom', 'top' ), true ) ? $val : 'bottom';
 }
 
@@ -159,7 +159,7 @@ function horizon_store_sp_sanitize_pos( $val ) {
  * @param string $val Raw value.
  * @return string
  */
-function horizon_store_sp_sanitize_tabs_style( $val ) {
+function gradientthemes_fpe_sp_sanitize_tabs_style( $val ) {
 	return in_array( $val, array( 'tabs', 'accordion', 'stacked' ), true ) ? $val : 'tabs';
 }
 
@@ -169,7 +169,7 @@ function horizon_store_sp_sanitize_tabs_style( $val ) {
  * @param mixed $val Raw value.
  * @return int
  */
-function horizon_store_sp_sanitize_related_count( $val ) {
+function gradientthemes_fpe_sp_sanitize_related_count( $val ) {
 	return max( 4, min( 12, absint( $val ) ) );
 }
 
@@ -179,7 +179,7 @@ function horizon_store_sp_sanitize_related_count( $val ) {
  * @param mixed $val Raw value.
  * @return string
  */
-function horizon_store_sp_sanitize_related_cols( $val ) {
+function gradientthemes_fpe_sp_sanitize_related_cols( $val ) {
 	return in_array( (string) $val, array( '3', '4', '5' ), true ) ? (string) $val : '4';
 }
 
@@ -189,7 +189,7 @@ function horizon_store_sp_sanitize_related_cols( $val ) {
  * @param string $val Raw value.
  * @return string
  */
-function horizon_store_sp_sanitize_related_layout( $val ) {
+function gradientthemes_fpe_sp_sanitize_related_layout( $val ) {
 	return in_array( $val, array( 'slider', 'grid' ), true ) ? $val : 'slider';
 }
 
@@ -199,7 +199,7 @@ function horizon_store_sp_sanitize_related_layout( $val ) {
  * @param mixed $val Raw value.
  * @return int
  */
-function horizon_store_sp_sanitize_threshold( $val ) {
+function gradientthemes_fpe_sp_sanitize_threshold( $val ) {
 	return max( 2, min( 50, absint( $val ) ) );
 }
 
@@ -208,8 +208,8 @@ function horizon_store_sp_sanitize_threshold( $val ) {
  *
  * @param WP_Customize_Manager $wp_customize Customizer instance.
  */
-function horizon_store_sp_customize_register( $wp_customize ) {
-	$defaults = horizon_store_sp_defaults();
+function gradientthemes_fpe_sp_customize_register( $wp_customize ) {
+	$defaults = gradientthemes_fpe_sp_defaults();
 
 	$wp_customize->add_section(
 		'tb_product_page_section',
@@ -225,7 +225,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_sidebar',
 		array(
 			'default'           => $defaults['tb_sp_sidebar'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_sidebar',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_sidebar',
 		)
 	);
 	$wp_customize->add_control(
@@ -246,7 +246,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_gallery_layout',
 		array(
 			'default'           => $defaults['tb_sp_gallery_layout'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_gallery_layout',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_gallery_layout',
 		)
 	);
 	$wp_customize->add_control(
@@ -267,7 +267,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_gallery_ratio',
 		array(
 			'default'           => $defaults['tb_sp_gallery_ratio'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_gallery_ratio',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_gallery_ratio',
 		)
 	);
 	$wp_customize->add_control(
@@ -289,7 +289,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_sticky_summary',
 		array(
 			'default'           => $defaults['tb_sp_sticky_summary'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -306,7 +306,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_gallery_zoom',
 		array(
 			'default'           => $defaults['tb_sp_gallery_zoom'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -322,7 +322,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_gallery_lightbox',
 		array(
 			'default'           => $defaults['tb_sp_gallery_lightbox'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -339,7 +339,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_sticky_atc',
 		array(
 			'default'           => $defaults['tb_sp_sticky_atc'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -356,7 +356,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_sticky_atc_pos',
 		array(
 			'default'           => $defaults['tb_sp_sticky_atc_pos'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_pos',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_pos',
 		)
 	);
 	$wp_customize->add_control(
@@ -370,7 +370,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 				'top'    => esc_html__( 'Top of screen', 'gradientthemes-frontpage-elements' ),
 			),
 			'active_callback' => function () {
-				return (bool) horizon_store_sp_option( 'tb_sp_sticky_atc' );
+				return (bool) gradientthemes_fpe_sp_option( 'tb_sp_sticky_atc' );
 			},
 		)
 	);
@@ -380,7 +380,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_qty_stepper',
 		array(
 			'default'           => $defaults['tb_sp_qty_stepper'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -398,7 +398,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_buy_now',
 		array(
 			'default'           => $defaults['tb_sp_buy_now'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -426,7 +426,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 			'section'         => 'tb_product_page_section',
 			'type'            => 'text',
 			'active_callback' => function () {
-				return (bool) horizon_store_sp_option( 'tb_sp_buy_now' );
+				return (bool) gradientthemes_fpe_sp_option( 'tb_sp_buy_now' );
 			},
 		)
 	);
@@ -436,7 +436,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_low_stock_bar',
 		array(
 			'default'           => $defaults['tb_sp_low_stock_bar'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -453,7 +453,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_low_stock_threshold',
 		array(
 			'default'           => $defaults['tb_sp_low_stock_threshold'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_threshold',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_threshold',
 			'transport'         => 'postMessage',
 		)
 	);
@@ -470,7 +470,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 				'step' => 1,
 			),
 			'active_callback' => function () {
-				return (bool) horizon_store_sp_option( 'tb_sp_low_stock_bar' );
+				return (bool) gradientthemes_fpe_sp_option( 'tb_sp_low_stock_bar' );
 			},
 		)
 	);
@@ -491,7 +491,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 			'section'         => 'tb_product_page_section',
 			'type'            => 'text',
 			'active_callback' => function () {
-				return (bool) horizon_store_sp_option( 'tb_sp_low_stock_bar' );
+				return (bool) gradientthemes_fpe_sp_option( 'tb_sp_low_stock_bar' );
 			},
 		)
 	);
@@ -501,7 +501,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_tabs_style',
 		array(
 			'default'           => $defaults['tb_sp_tabs_style'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_tabs_style',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_tabs_style',
 		)
 	);
 	$wp_customize->add_control(
@@ -531,7 +531,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 			$setting_id,
 			array(
 				'default'           => $defaults[ $setting_id ],
-				'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+				'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 			)
 		);
 		$wp_customize->add_control(
@@ -549,7 +549,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_info_modal',
 		array(
 			'default'           => $defaults['tb_sp_info_modal'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -563,7 +563,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 	);
 
 	$info_modal_active = function () {
-		return (bool) horizon_store_sp_option( 'tb_sp_info_modal' );
+		return (bool) gradientthemes_fpe_sp_option( 'tb_sp_info_modal' );
 	};
 
 	$wp_customize->add_setting(
@@ -626,7 +626,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_related_enable',
 		array(
 			'default'           => $defaults['tb_sp_related_enable'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -639,7 +639,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 	);
 
 	$related_active = function () {
-		return (bool) horizon_store_sp_option( 'tb_sp_related_enable' );
+		return (bool) gradientthemes_fpe_sp_option( 'tb_sp_related_enable' );
 	};
 
 	$wp_customize->add_setting(
@@ -664,7 +664,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_related_layout',
 		array(
 			'default'           => $defaults['tb_sp_related_layout'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_related_layout',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_related_layout',
 		)
 	);
 	$wp_customize->add_control(
@@ -685,7 +685,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_related_count',
 		array(
 			'default'           => $defaults['tb_sp_related_count'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_related_count',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_related_count',
 		)
 	);
 	$wp_customize->add_control(
@@ -707,7 +707,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_related_cols',
 		array(
 			'default'           => $defaults['tb_sp_related_cols'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_related_cols',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_related_cols',
 		)
 	);
 	$wp_customize->add_control(
@@ -730,7 +730,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 		'tb_sp_recent_enable',
 		array(
 			'default'           => $defaults['tb_sp_recent_enable'],
-			'sanitize_callback' => 'horizon_store_sp_sanitize_bool',
+			'sanitize_callback' => 'gradientthemes_fpe_sp_sanitize_bool',
 		)
 	);
 	$wp_customize->add_control(
@@ -758,7 +758,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 				'section'         => 'tb_product_page_section',
 				'type'            => 'text',
 				'active_callback' => function () {
-					return (bool) horizon_store_sp_option( 'tb_sp_recent_enable' );
+					return (bool) gradientthemes_fpe_sp_option( 'tb_sp_recent_enable' );
 				},
 			)
 		);
@@ -770,7 +770,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 					'settings'            => array( 'tb_sp_related_heading' ),
 					'container_inclusive' => false,
 					'render_callback'     => function () {
-						$h = trim( (string) horizon_store_sp_option( 'tb_sp_related_heading' ) );
+						$h = trim( (string) gradientthemes_fpe_sp_option( 'tb_sp_related_heading' ) );
 						return esc_html( '' !== $h ? $h : __( 'Related products', 'gradientthemes-frontpage-elements' ) );
 					},
 					'fallback_refresh'    => true,
@@ -784,7 +784,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 					'settings'            => array( 'tb_sp_recent_heading' ),
 					'container_inclusive' => false,
 					'render_callback'     => function () {
-						$h = trim( (string) horizon_store_sp_option( 'tb_sp_recent_heading' ) );
+						$h = trim( (string) gradientthemes_fpe_sp_option( 'tb_sp_recent_heading' ) );
 						return esc_html( '' !== $h ? $h : __( 'Recently Viewed', 'gradientthemes-frontpage-elements' ) );
 					},
 					'fallback_refresh'    => true,
@@ -807,7 +807,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 					'selector'            => '.tb-sp-info-trigger-wrap',
 					'settings'            => array( 'tb_sp_info_modal_label' ),
 					'container_inclusive' => true,
-					'render_callback'     => 'horizon_store_sp_info_modal_trigger',
+					'render_callback'     => 'gradientthemes_fpe_sp_info_modal_trigger',
 					'fallback_refresh'    => true,
 				)
 			);
@@ -818,7 +818,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 					'selector'            => '.tb-low-stock',
 					'settings'            => array( 'tb_sp_low_stock_message', 'tb_sp_low_stock_threshold' ),
 					'container_inclusive' => true,
-					'render_callback'     => 'horizon_store_sp_low_stock_bar',
+					'render_callback'     => 'gradientthemes_fpe_sp_low_stock_bar',
 					'fallback_refresh'    => true,
 				)
 			);
@@ -839,7 +839,7 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 				'selector'            => '#tb-sticky-atc',
 				'settings'            => array( 'tb_sp_sticky_atc_pos', 'tb_sp_sticky_atc' ),
 				'container_inclusive' => true,
-				'render_callback'     => 'horizon_store_sp_sticky_atc_bar',
+				'render_callback'     => 'gradientthemes_fpe_sp_sticky_atc_bar',
 				'fallback_refresh'    => true,
 			)
 		);
@@ -860,23 +860,23 @@ function horizon_store_sp_customize_register( $wp_customize ) {
 				'selector'            => '.tb-buy-now-wrap',
 				'settings'            => array( 'tb_sp_buy_now_label' ),
 				'container_inclusive' => true,
-				'render_callback'     => 'horizon_store_sp_buy_now_button',
+				'render_callback'     => 'gradientthemes_fpe_sp_buy_now_button',
 				'fallback_refresh'    => true,
 			)
 		);
 	}
 }
-add_action( 'customize_register', 'horizon_store_sp_customize_register', 25 );
+add_action( 'customize_register', 'gradientthemes_fpe_sp_customize_register', 25 );
 
 /**
  * Enqueue Single Product CSS & Vanilla JS (also loads on Cart when quantity stepper is enabled).
  */
-function horizon_store_sp_assets() {
+function gradientthemes_fpe_sp_assets() {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
 	$is_product = is_product();
-	$is_cart    = is_cart() && (bool) horizon_store_sp_option( 'tb_sp_qty_stepper' );
+	$is_cart    = is_cart() && (bool) gradientthemes_fpe_sp_option( 'tb_sp_qty_stepper' );
 
 	if ( ! $is_product && ! $is_cart ) {
 		return;
@@ -924,42 +924,42 @@ function horizon_store_sp_assets() {
 		}
 	}
 }
-add_action( 'wp_enqueue_scripts', 'horizon_store_sp_assets', 26 );
+add_action( 'wp_enqueue_scripts', 'gradientthemes_fpe_sp_assets', 26 );
 
 /**
  * Toggle WooCommerce gallery features (Zoom, Lightbox, Slider for Stacked Grid)
  * based on Product Page Customizer settings before scripts are enqueued.
  */
-function horizon_store_sp_configure_gallery_features() {
+function gradientthemes_fpe_sp_configure_gallery_features() {
 	if ( ! is_product() ) {
 		return;
 	}
 
-	if ( ! horizon_store_sp_option( 'tb_sp_gallery_zoom' ) ) {
+	if ( ! gradientthemes_fpe_sp_option( 'tb_sp_gallery_zoom' ) ) {
 		remove_theme_support( 'wc-product-gallery-zoom' );
 	}
 
-	if ( ! horizon_store_sp_option( 'tb_sp_gallery_lightbox' ) ) {
+	if ( ! gradientthemes_fpe_sp_option( 'tb_sp_gallery_lightbox' ) ) {
 		remove_theme_support( 'wc-product-gallery-lightbox' );
 	}
 
-	if ( 'grid' === horizon_store_sp_sanitize_gallery_layout( horizon_store_sp_option( 'tb_sp_gallery_layout' ) ) ) {
+	if ( 'grid' === gradientthemes_fpe_sp_sanitize_gallery_layout( gradientthemes_fpe_sp_option( 'tb_sp_gallery_layout' ) ) ) {
 		remove_theme_support( 'wc-product-gallery-slider' );
 	}
 
-	if ( ! horizon_store_sp_option( 'tb_sp_show_breadcrumbs' ) ) {
+	if ( ! gradientthemes_fpe_sp_option( 'tb_sp_show_breadcrumbs' ) ) {
 		remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
 	}
 
-	if ( ! horizon_store_sp_option( 'tb_sp_show_short_desc' ) ) {
+	if ( ! gradientthemes_fpe_sp_option( 'tb_sp_show_short_desc' ) ) {
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );
 	}
 
-	if ( ! horizon_store_sp_option( 'tb_sp_related_enable' ) ) {
+	if ( ! gradientthemes_fpe_sp_option( 'tb_sp_related_enable' ) ) {
 		remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 );
 	}
 }
-add_action( 'wp', 'horizon_store_sp_configure_gallery_features', 20 );
+add_action( 'wp', 'gradientthemes_fpe_sp_configure_gallery_features', 20 );
 
 /**
  * Add body classes for Single Product layout, gallery, sticky summary, and quantity stepper.
@@ -967,46 +967,46 @@ add_action( 'wp', 'horizon_store_sp_configure_gallery_features', 20 );
  * @param array $classes Body classes.
  * @return array
  */
-function horizon_store_sp_body_class( $classes ) {
-	if ( ( is_product() || is_cart() ) && (bool) horizon_store_sp_option( 'tb_sp_qty_stepper' ) ) {
+function gradientthemes_fpe_sp_body_class( $classes ) {
+	if ( ( is_product() || is_cart() ) && (bool) gradientthemes_fpe_sp_option( 'tb_sp_qty_stepper' ) ) {
 		$classes[] = 'tb-has-qty-stepper';
 	}
 	if ( is_product() ) {
-		$classes[] = 'tb-sp-sidebar-' . horizon_store_sp_sanitize_sidebar( horizon_store_sp_option( 'tb_sp_sidebar' ) );
-		$classes[] = 'tb-sp-gallery-' . horizon_store_sp_sanitize_gallery_layout( horizon_store_sp_option( 'tb_sp_gallery_layout' ) );
-		$classes[] = 'tb-sp-ratio-' . horizon_store_sp_sanitize_gallery_ratio( horizon_store_sp_option( 'tb_sp_gallery_ratio' ) );
-		if ( (bool) horizon_store_sp_option( 'tb_sp_sticky_summary' ) ) {
+		$classes[] = 'tb-sp-sidebar-' . gradientthemes_fpe_sp_sanitize_sidebar( gradientthemes_fpe_sp_option( 'tb_sp_sidebar' ) );
+		$classes[] = 'tb-sp-gallery-' . gradientthemes_fpe_sp_sanitize_gallery_layout( gradientthemes_fpe_sp_option( 'tb_sp_gallery_layout' ) );
+		$classes[] = 'tb-sp-ratio-' . gradientthemes_fpe_sp_sanitize_gallery_ratio( gradientthemes_fpe_sp_option( 'tb_sp_gallery_ratio' ) );
+		if ( (bool) gradientthemes_fpe_sp_option( 'tb_sp_sticky_summary' ) ) {
 			$classes[] = 'tb-sp-sticky-summary';
 		}
 	}
 	return $classes;
 }
-add_filter( 'body_class', 'horizon_store_sp_body_class' );
+add_filter( 'body_class', 'gradientthemes_fpe_sp_body_class' );
 
 /**
  * 1. Quantity Stepper Buttons (+/-) around WooCommerce quantity inputs.
  */
-function horizon_store_sp_qty_minus() {
-	if ( ! horizon_store_sp_option( 'tb_sp_qty_stepper' ) ) {
+function gradientthemes_fpe_sp_qty_minus() {
+	if ( ! gradientthemes_fpe_sp_option( 'tb_sp_qty_stepper' ) ) {
 		return;
 	}
 	echo '<button type="button" class="tb-qty-btn tb-qty-btn--minus" aria-label="' . esc_attr__( 'Decrease quantity', 'gradientthemes-frontpage-elements' ) . '">&minus;</button>';
 }
-add_action( 'woocommerce_before_quantity_input_field', 'horizon_store_sp_qty_minus', 10 );
+add_action( 'woocommerce_before_quantity_input_field', 'gradientthemes_fpe_sp_qty_minus', 10 );
 
-function horizon_store_sp_qty_plus() {
-	if ( ! horizon_store_sp_option( 'tb_sp_qty_stepper' ) ) {
+function gradientthemes_fpe_sp_qty_plus() {
+	if ( ! gradientthemes_fpe_sp_option( 'tb_sp_qty_stepper' ) ) {
 		return;
 	}
 	echo '<button type="button" class="tb-qty-btn tb-qty-btn--plus" aria-label="' . esc_attr__( 'Increase quantity', 'gradientthemes-frontpage-elements' ) . '">&plus;</button>';
 }
-add_action( 'woocommerce_after_quantity_input_field', 'horizon_store_sp_qty_plus', 10 );
+add_action( 'woocommerce_after_quantity_input_field', 'gradientthemes_fpe_sp_qty_plus', 10 );
 
 /**
  * 2. Direct "Buy Now" Button beside Add to Cart.
  */
-function horizon_store_sp_buy_now_button() {
-	if ( ! is_product() || ! horizon_store_sp_option( 'tb_sp_buy_now' ) ) {
+function gradientthemes_fpe_sp_buy_now_button() {
+	if ( ! is_product() || ! gradientthemes_fpe_sp_option( 'tb_sp_buy_now' ) ) {
 		return;
 	}
 	global $product;
@@ -1020,7 +1020,7 @@ function horizon_store_sp_buy_now_button() {
 		return;
 	}
 
-	$label = trim( (string) horizon_store_sp_option( 'tb_sp_buy_now_label' ) );
+	$label = trim( (string) gradientthemes_fpe_sp_option( 'tb_sp_buy_now_label' ) );
 	if ( '' === $label ) {
 		$label = __( 'Buy Now', 'gradientthemes-frontpage-elements' );
 	}
@@ -1032,7 +1032,7 @@ function horizon_store_sp_buy_now_button() {
 	</span>
 	<?php
 }
-add_action( 'woocommerce_after_add_to_cart_button', 'horizon_store_sp_buy_now_button', 15 );
+add_action( 'woocommerce_after_add_to_cart_button', 'gradientthemes_fpe_sp_buy_now_button', 15 );
 
 /**
  * Redirect straight to Checkout when the Buy Now flag is submitted.
@@ -1040,7 +1040,7 @@ add_action( 'woocommerce_after_add_to_cart_button', 'horizon_store_sp_buy_now_bu
  * @param string $url Default redirect URL.
  * @return string
  */
-function horizon_store_sp_buy_now_redirect( $url ) {
+function gradientthemes_fpe_sp_buy_now_redirect( $url ) {
 	if ( ! empty( $_REQUEST['tb_buy_now'] ) && '1' === (string) wp_unslash( $_REQUEST['tb_buy_now'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$checkout_url = wc_get_checkout_url();
 		if ( $checkout_url ) {
@@ -1049,13 +1049,13 @@ function horizon_store_sp_buy_now_redirect( $url ) {
 	}
 	return $url;
 }
-add_filter( 'woocommerce_add_to_cart_redirect', 'horizon_store_sp_buy_now_redirect', 99 );
+add_filter( 'woocommerce_add_to_cart_redirect', 'gradientthemes_fpe_sp_buy_now_redirect', 99 );
 
 /**
  * 3. Low Stock / Availability Progress Bar (above Add to Cart form).
  */
-function horizon_store_sp_low_stock_bar() {
-	if ( ! is_product() || ! horizon_store_sp_option( 'tb_sp_low_stock_bar' ) ) {
+function gradientthemes_fpe_sp_low_stock_bar() {
+	if ( ! is_product() || ! gradientthemes_fpe_sp_option( 'tb_sp_low_stock_bar' ) ) {
 		return;
 	}
 	global $product;
@@ -1066,7 +1066,7 @@ function horizon_store_sp_low_stock_bar() {
 		return;
 	}
 
-	$threshold = horizon_store_sp_sanitize_threshold( horizon_store_sp_option( 'tb_sp_low_stock_threshold' ) );
+	$threshold = gradientthemes_fpe_sp_sanitize_threshold( gradientthemes_fpe_sp_option( 'tb_sp_low_stock_threshold' ) );
 	$qty       = null;
 
 	if ( $product->managing_stock() ) {
@@ -1101,7 +1101,7 @@ function horizon_store_sp_low_stock_bar() {
 
 	$percent = max( 8, min( 100, (int) round( ( $qty / $threshold ) * 100 ) ) );
 	$is_crit = $qty <= max( 2, (int) floor( $threshold * 0.3 ) );
-	$msg_tpl = trim( (string) horizon_store_sp_option( 'tb_sp_low_stock_message' ) );
+	$msg_tpl = trim( (string) gradientthemes_fpe_sp_option( 'tb_sp_low_stock_message' ) );
 	if ( '' === $msg_tpl ) {
 		$msg_tpl = __( 'Hurry! Only {count} left in stock', 'gradientthemes-frontpage-elements' );
 	}
@@ -1125,13 +1125,13 @@ function horizon_store_sp_low_stock_bar() {
 	</div>
 	<?php
 }
-add_action( 'woocommerce_single_product_summary', 'horizon_store_sp_low_stock_bar', 28 );
+add_action( 'woocommerce_single_product_summary', 'gradientthemes_fpe_sp_low_stock_bar', 28 );
 
 /**
  * 4. Sticky Mobile / Desktop Add-to-Cart Bar in wp_footer on single product pages.
  */
-function horizon_store_sp_sticky_atc_bar() {
-	if ( ! is_product() || ! horizon_store_sp_option( 'tb_sp_sticky_atc' ) ) {
+function gradientthemes_fpe_sp_sticky_atc_bar() {
+	if ( ! is_product() || ! gradientthemes_fpe_sp_option( 'tb_sp_sticky_atc' ) ) {
 		return;
 	}
 
@@ -1143,7 +1143,7 @@ function horizon_store_sp_sticky_atc_bar() {
 		return;
 	}
 
-	$pos       = horizon_store_sp_sanitize_pos( horizon_store_sp_option( 'tb_sp_sticky_atc_pos' ) );
+	$pos       = gradientthemes_fpe_sp_sanitize_pos( gradientthemes_fpe_sp_option( 'tb_sp_sticky_atc_pos' ) );
 	$is_simple = $product->is_type( 'simple' );
 	$btn_text  = $is_simple ? $product->single_add_to_cart_text() : __( 'Select Options', 'gradientthemes-frontpage-elements' );
 	$thumb     = $product->get_image(
@@ -1195,16 +1195,16 @@ function horizon_store_sp_sticky_atc_bar() {
 	</aside>
 	<?php
 }
-add_action( 'wp_footer', 'horizon_store_sp_sticky_atc_bar', 18 );
+add_action( 'wp_footer', 'gradientthemes_fpe_sp_sticky_atc_bar', 18 );
 
 /**
  * 5. Size Guide / Shipping Info Modal Trigger Link (under Add to Cart / Wishlist).
  */
-function horizon_store_sp_info_modal_trigger() {
-	if ( ! is_product() || ! horizon_store_sp_option( 'tb_sp_info_modal' ) ) {
+function gradientthemes_fpe_sp_info_modal_trigger() {
+	if ( ! is_product() || ! gradientthemes_fpe_sp_option( 'tb_sp_info_modal' ) ) {
 		return;
 	}
-	$label = trim( (string) horizon_store_sp_option( 'tb_sp_info_modal_label' ) );
+	$label = trim( (string) gradientthemes_fpe_sp_option( 'tb_sp_info_modal_label' ) );
 	if ( '' === $label ) {
 		$label = __( 'Size Guide & Shipping', 'gradientthemes-frontpage-elements' );
 	}
@@ -1217,18 +1217,18 @@ function horizon_store_sp_info_modal_trigger() {
 	</div>
 	<?php
 }
-add_action( 'woocommerce_single_product_summary', 'horizon_store_sp_info_modal_trigger', 36 );
+add_action( 'woocommerce_single_product_summary', 'gradientthemes_fpe_sp_info_modal_trigger', 36 );
 
 /**
  * Render the Size Guide / Shipping Info Modal dialog in wp_footer.
  */
-function horizon_store_sp_info_modal_dialog() {
-	if ( ! is_product() || ! horizon_store_sp_option( 'tb_sp_info_modal' ) ) {
+function gradientthemes_fpe_sp_info_modal_dialog() {
+	if ( ! is_product() || ! gradientthemes_fpe_sp_option( 'tb_sp_info_modal' ) ) {
 		return;
 	}
 
-	$label   = trim( (string) horizon_store_sp_option( 'tb_sp_info_modal_label' ) );
-	$page_id = absint( horizon_store_sp_option( 'tb_sp_info_modal_page' ) );
+	$label   = trim( (string) gradientthemes_fpe_sp_option( 'tb_sp_info_modal_label' ) );
+	$page_id = absint( gradientthemes_fpe_sp_option( 'tb_sp_info_modal_page' ) );
 	$title   = '' !== $label ? $label : __( 'Size Guide & Shipping', 'gradientthemes-frontpage-elements' );
 	$content = '';
 
@@ -1241,7 +1241,7 @@ function horizon_store_sp_info_modal_dialog() {
 	}
 
 	if ( '' === $content ) {
-		$raw     = (string) horizon_store_sp_option( 'tb_sp_info_modal_content' );
+		$raw     = (string) gradientthemes_fpe_sp_option( 'tb_sp_info_modal_content' );
 		$content = wpautop( wp_kses_post( $raw ) );
 	}
 	?>
@@ -1261,17 +1261,17 @@ function horizon_store_sp_info_modal_dialog() {
 	</div>
 	<?php
 }
-add_action( 'wp_footer', 'horizon_store_sp_info_modal_dialog', 22 );
+add_action( 'wp_footer', 'gradientthemes_fpe_sp_info_modal_dialog', 22 );
 
 /**
  * 7. Recently Viewed Products Slider mount (populated via AJAX from localStorage).
  */
-function horizon_store_sp_recent_products_mount() {
-	if ( ! is_product() || ! horizon_store_sp_option( 'tb_sp_recent_enable' ) ) {
+function gradientthemes_fpe_sp_recent_products_mount() {
+	if ( ! is_product() || ! gradientthemes_fpe_sp_option( 'tb_sp_recent_enable' ) ) {
 		return;
 	}
 
-	$heading = trim( (string) horizon_store_sp_option( 'tb_sp_recent_heading' ) );
+	$heading = trim( (string) gradientthemes_fpe_sp_option( 'tb_sp_recent_heading' ) );
 	if ( '' === $heading ) {
 		$heading = __( 'Recently Viewed', 'gradientthemes-frontpage-elements' );
 	}
@@ -1298,12 +1298,12 @@ function horizon_store_sp_recent_products_mount() {
 	</section>
 	<?php
 }
-add_action( 'woocommerce_after_single_product_summary', 'horizon_store_sp_recent_products_mount', 25 );
+add_action( 'woocommerce_after_single_product_summary', 'gradientthemes_fpe_sp_recent_products_mount', 25 );
 
 /**
  * AJAX Handler: Render product card slides for Recently Viewed product IDs.
  */
-function horizon_store_ajax_recent_products() {
+function gradientthemes_fpe_ajax_recent_products() {
 	check_ajax_referer( 'horizon_store_sp_recent_nonce', 'nonce' );
 
 	if ( ! class_exists( 'WooCommerce' ) ) {
@@ -1311,8 +1311,8 @@ function horizon_store_ajax_recent_products() {
 	}
 
 	$raw_ids = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-	if ( function_exists( 'horizon_store_sanitize_product_ids' ) ) {
-		$ids = horizon_store_sanitize_product_ids( $raw_ids, 12 );
+	if ( function_exists( 'gradientthemes_fpe_sanitize_product_ids' ) ) {
+		$ids = gradientthemes_fpe_sanitize_product_ids( $raw_ids, 12 );
 	} else {
 		$ids = array_slice( array_values( array_unique( array_filter( array_map( 'absint', (array) $raw_ids ) ) ) ), 0, 12 );
 	}
@@ -1359,5 +1359,5 @@ function horizon_store_ajax_recent_products() {
 		)
 	);
 }
-add_action( 'wp_ajax_horizon_store_recent_products', 'horizon_store_ajax_recent_products' );
-add_action( 'wp_ajax_nopriv_horizon_store_recent_products', 'horizon_store_ajax_recent_products' );
+add_action( 'wp_ajax_gradientthemes_fpe_recent_products', 'gradientthemes_fpe_ajax_recent_products' );
+add_action( 'wp_ajax_nopriv_gradientthemes_fpe_recent_products', 'gradientthemes_fpe_ajax_recent_products' );

@@ -4,9 +4,9 @@
 
 .tb-section.tb-home-services {
 	--tb-svc-gap: 1.5rem;
-	--tb-svc-icon-c: var(--tb-svc-icon, #FDFBF7);
-	--tb-svc-icon-bg-c: var(--tb-svc-icon-bg, rgba(253, 251, 247, 0.16));
-	--tb-svc-divider-c: var(--tb-svc-divider, rgba(253, 251, 247, 0.2));
+	--tb-svc-icon-c: var(--tb-svc-text, #FDFBF7);
+	--tb-svc-icon-bg-c: color-mix(in srgb, var(--tb-svc-icon-c) 16%, transparent);
+	--tb-svc-divider-c: color-mix(in srgb, var(--tb-svc-text, #FDFBF7) 20%, transparent);
 	padding-top: var(--tb-svc-pt, 36px);
 	padding-bottom: var(--tb-svc-pb, 36px);
 	background: var(--tb-svc-bg, transparent);
@@ -14,7 +14,7 @@
 
 .tb-section.tb-home-services>.tb-container {
 	position: relative;
-	background: var(--tb-svc-container-bg, var(--tb-primary-color));
+	background: var(--tb-svc-card-bg, var(--tb-primary-color));
 	color: var(--tb-svc-text, #FDFBF7);
 	border-radius: var(--tb-svc-container-radius, 99px);
 	padding: 0;
@@ -32,11 +32,11 @@
 }
 
 .tb-svc__head .tb-section__title {
-	color: var(--tb-svc-title, #FDFBF7);
+	color: var(--tb-svc-text, #FDFBF7);
 }
 
 .tb-svc__head .tb-section__subtitle {
-	color: var(--tb-svc-text, rgba(253, 251, 247, 0.88));
+	color: color-mix(in srgb, var(--tb-svc-text, #FDFBF7) 88%, transparent);
 }
 
 .tb-svc__head .tb-section__heading {
@@ -86,7 +86,7 @@ a.tb-svc__inner:focus-visible {
 }
 
 .tb-svc__title {
-	color: var(--tb-svc-title, #FDFBF7);
+	color: var(--tb-svc-text, #FDFBF7);
 	font-family: var(--tb-font-serif, 'Lora', Georgia, serif);
 	font-size: 0.94rem;
 	font-weight: 600;
@@ -94,7 +94,7 @@ a.tb-svc__inner:focus-visible {
 }
 
 .tb-svc__text {
-	color: var(--tb-svc-text, rgba(253, 251, 247, 0.9));
+	color: color-mix(in srgb, var(--tb-svc-text, #FDFBF7) 90%, transparent);
 	font-size: 0.8rem;
 	line-height: 1.4;
 }
@@ -155,7 +155,7 @@ a.tb-svc__inner:focus-visible {
 
 .tb-svc--hover-fill .tb-svc__inner:hover .tb-svc__icon {
 	background: var(--tb-svc-icon-c);
-	color: var(--tb-svc-container-bg, var(--tb-primary-color));
+	color: var(--tb-svc-card-bg, var(--tb-primary-color));
 }
 
 .tb-svc--hover-fill.tb-svc--icon-plain .tb-svc__inner:hover .tb-svc__icon {
@@ -174,8 +174,8 @@ a.tb-svc__inner:focus-visible {
 /* Layout: boxed cards */
 .tb-svc--boxed .tb-svc__inner {
 	padding: 1.75rem 1.4rem;
-	background: var(--tb-svc-card-bg, rgba(253, 251, 247, 0.12));
-	border: 1px solid var(--tb-svc-card-border, rgba(253, 251, 247, 0.22));
+	background: color-mix(in srgb, var(--tb-svc-text, #FDFBF7) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--tb-svc-text, #FDFBF7) 22%, transparent);
 	box-shadow: var(--tb-shadow-warm);
 }
 
@@ -183,8 +183,8 @@ a.tb-svc__inner:focus-visible {
 .tb-svc--strip .tb-svc {
 	gap: 0;
 	padding: 0.5rem 0;
-	background: var(--tb-svc-card-bg, transparent);
-	border: 1px solid var(--tb-svc-card-border, transparent);
+	background: transparent;
+	border: 1px solid transparent;
 	border-radius: var(--tb-radius, 18px);
 }
 

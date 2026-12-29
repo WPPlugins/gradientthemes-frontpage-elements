@@ -35,15 +35,9 @@ $gradientthemes_fpe_vars = array(
 	'--tb-svc-pb'               => absint( gradientthemes_fpe_svc( 'padding_bottom' ) ) . 'px',
 );
 foreach ( array(
-	'bg_color'      => '--tb-svc-bg',
-	'container_bg'  => '--tb-svc-container-bg',
-	'icon_color'    => '--tb-svc-icon',
-	'icon_bg'       => '--tb-svc-icon-bg',
-	'title_color'   => '--tb-svc-title',
-	'text_color'    => '--tb-svc-text',
-	'card_bg'       => '--tb-svc-card-bg',
-	'card_border'   => '--tb-svc-card-border',
-	'divider_color' => '--tb-svc-divider',
+	'bg_color'   => '--tb-svc-bg',
+	'card_bg'    => '--tb-svc-card-bg',
+	'text_color' => '--tb-svc-text',
 ) as $gradientthemes_fpe_key => $gradientthemes_fpe_var ) {
 	$gradientthemes_fpe_hex = sanitize_hex_color( gradientthemes_fpe_svc( $gradientthemes_fpe_key ) );
 	if ( $gradientthemes_fpe_hex ) {

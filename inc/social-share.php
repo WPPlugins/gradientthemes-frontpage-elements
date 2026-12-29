@@ -196,7 +196,7 @@ function gradientthemes_fpe_contact_socials_customize_register( $wpc ) {
 		$wpc->add_setting(
 			$setting_id,
 			array(
-				'default'           => '',
+				'default'           => '#',
 				'sanitize_callback' => 'esc_url_raw',
 				'transport'         => 'refresh',
 			)
@@ -221,7 +221,7 @@ add_action( 'customize_register', 'gradientthemes_fpe_contact_socials_customize_
 function gradientthemes_fpe_get_contact_socials() {
 	$socials = array();
 	foreach ( array_keys( gradientthemes_fpe_contact_social_networks() ) as $net ) {
-		$url = trim( (string) get_theme_mod( 'tb_hs_contact_' . $net, '' ) );
+		$url = trim( (string) get_theme_mod( 'tb_hs_contact_' . $net, '#' ) );
 		if ( '' !== $url ) {
 			$socials[ $net ] = $url;
 		}
@@ -260,7 +260,7 @@ function gradientthemes_fpe_render_contact_social_links() {
 			$svg   = isset( $networks[ $net ]['svg'] ) ? $networks[ $net ]['svg'] : '';
 			?>
 			<li>
-				<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $label ); ?>">
+				<a href="<?php echo esc_url( $url ); ?>"<?php echo '#' !== $url ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> aria-label="<?php echo esc_attr( $label ); ?>">
 					<svg class="tb-icon tb-icon--<?php echo esc_attr( $net ); ?>" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><?php echo wp_kses( $svg, gradientthemes_fpe_svg_allowed_html() ); ?></svg>
 				</a>
 			</li>

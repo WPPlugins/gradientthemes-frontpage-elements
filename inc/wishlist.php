@@ -12,12 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'HORIZON_STORE_WISHLIST_META' ) ) {
-	define( 'HORIZON_STORE_WISHLIST_META', '_gradientthemes_fpe_wishlist' );
+if ( ! defined( 'GRADIENTTHEMES_FPE_WISHLIST_META' ) ) {
+	define( 'GRADIENTTHEMES_FPE_WISHLIST_META', '_gradientthemes_fpe_wishlist' );
 }
 
-if ( ! defined( 'HORIZON_STORE_WISHLIST_MAX' ) ) {
-	define( 'HORIZON_STORE_WISHLIST_MAX', 100 );
+if ( ! defined( 'GRADIENTTHEMES_FPE_WISHLIST_MAX' ) ) {
+	define( 'GRADIENTTHEMES_FPE_WISHLIST_MAX', 100 );
 }
 
 /**
@@ -66,7 +66,7 @@ function gradientthemes_fpe_wc_atc_button( $product, $extra = '' ) {
  * @param int   $max     Maximum items allowed.
  * @return int[] Sanitized array of valid parent product IDs.
  */
-function horizon_store_sanitize_product_ids( $raw_ids, $max = HORIZON_STORE_WISHLIST_MAX ) {
+function gradientthemes_fpe_sanitize_product_ids( $raw_ids, $max = GRADIENTTHEMES_FPE_WISHLIST_MAX ) {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return array();
 	}
@@ -122,15 +122,15 @@ function horizon_store_sanitize_product_ids( $raw_ids, $max = HORIZON_STORE_WISH
  * @param int $user_id Optional user ID. Defaults to current user.
  * @return int[]
  */
-function horizon_store_get_user_wishlist( $user_id = 0 ) {
+function gradientthemes_fpe_get_user_wishlist( $user_id = 0 ) {
 	if ( ! $user_id ) {
 		$user_id = get_current_user_id();
 	}
 	if ( ! $user_id ) {
 		return array();
 	}
-	$saved = get_user_meta( $user_id, HORIZON_STORE_WISHLIST_META, true );
-	return horizon_store_sanitize_product_ids( is_array( $saved ) ? $saved : array() );
+	$saved = get_user_meta( $user_id, GRADIENTTHEMES_FPE_WISHLIST_META, true );
+	return gradientthemes_fpe_sanitize_product_ids( is_array( $saved ) ? $saved : array() );
 }
 
 /**
@@ -140,23 +140,23 @@ function horizon_store_get_user_wishlist( $user_id = 0 ) {
  * @param array $ids     Product IDs.
  * @return int[] Sanitized saved list.
  */
-function horizon_store_save_user_wishlist( $user_id, $ids ) {
-	$clean = horizon_store_sanitize_product_ids( $ids );
-	update_user_meta( $user_id, HORIZON_STORE_WISHLIST_META, $clean );
+function gradientthemes_fpe_save_user_wishlist( $user_id, $ids ) {
+	$clean = gradientthemes_fpe_sanitize_product_ids( $ids );
+	update_user_meta( $user_id, GRADIENTTHEMES_FPE_WISHLIST_META, $clean );
 	return $clean;
 }
 
 /**
- * Read guest wishlist cookie fallback ("horizon_store_wishlist").
+ * Read guest wishlist cookie fallback ("gradientthemes_fpe_wishlist").
  *
  * @return int[]
  */
-function horizon_store_get_cookie_wishlist() {
+function gradientthemes_fpe_get_cookie_wishlist() {
 	$raw = '';
-	if ( ! empty( $_COOKIE['horizon_store_wishlist'] ) ) {
-		$raw = sanitize_text_field( wp_unslash( $_COOKIE['horizon_store_wishlist'] ) );
+	if ( ! empty( $_COOKIE['gradientthemes_fpe_wishlist'] ) ) {
+		$raw = sanitize_text_field( wp_unslash( $_COOKIE['gradientthemes_fpe_wishlist'] ) );
 	}
-	return horizon_store_sanitize_product_ids( $raw );
+	return gradientthemes_fpe_sanitize_product_ids( $raw );
 }
 
 /**
@@ -165,26 +165,26 @@ function horizon_store_get_cookie_wishlist() {
  * @param string  $user_login Username.
  * @param WP_User $user       WP_User object.
  */
-function horizon_store_merge_wishlist_on_login( $user_login, $user ) {
+function gradientthemes_fpe_merge_wishlist_on_login( $user_login, $user ) {
 	if ( ! class_exists( 'WooCommerce' ) || ! ( $user instanceof WP_User ) ) {
 		return;
 	}
-	$cookie_ids = horizon_store_get_cookie_wishlist();
+	$cookie_ids = gradientthemes_fpe_get_cookie_wishlist();
 	if ( empty( $cookie_ids ) ) {
 		return;
 	}
-	$user_ids = horizon_store_get_user_wishlist( $user->ID );
+	$user_ids = gradientthemes_fpe_get_user_wishlist( $user->ID );
 	$merged   = array_values( array_unique( array_merge( $user_ids, $cookie_ids ) ) );
-	horizon_store_save_user_wishlist( $user->ID, $merged );
+	gradientthemes_fpe_save_user_wishlist( $user->ID, $merged );
 }
-add_action( 'wp_login', 'horizon_store_merge_wishlist_on_login', 10, 2 );
+add_action( 'wp_login', 'gradientthemes_fpe_merge_wishlist_on_login', 10, 2 );
 
 /**
  * Get the Wishlist page URL (looks up a page using the Wishlist template or "wishlist" slug).
  *
  * @return string
  */
-function horizon_store_get_wishlist_page_url() {
+function gradientthemes_fpe_get_wishlist_page_url() {
 	static $cached_url = null;
 	if ( null !== $cached_url ) {
 		return $cached_url;
@@ -215,7 +215,7 @@ function horizon_store_get_wishlist_page_url() {
  *
  * @return string HTML markup.
  */
-function horizon_store_wishlist_container_markup() {
+function gradientthemes_fpe_wishlist_container_markup() {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return '';
 	}
@@ -240,7 +240,7 @@ function horizon_store_wishlist_container_markup() {
 	<?php
 	return ob_get_clean();
 }
-add_shortcode( 'horizon_store_wishlist', 'horizon_store_wishlist_container_markup' );
+add_shortcode( 'gradientthemes_fpe_wishlist', 'gradientthemes_fpe_wishlist_container_markup' );
 
 /**
  * Automatically inject the Wishlist container on the "wishlist" page if the shortcode is not present.
@@ -252,10 +252,10 @@ function gradientthemes_fpe_wishlist_page_content( $content ) {
 	if ( ! is_page( 'wishlist' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
-	if ( false !== strpos( $content, 'data-tb-wishlist-page' ) || has_shortcode( $content, 'horizon_store_wishlist' ) ) {
+	if ( false !== strpos( $content, 'data-tb-wishlist-page' ) || has_shortcode( $content, 'gradientthemes_fpe_wishlist' ) ) {
 		return $content;
 	}
-	return $content . horizon_store_wishlist_container_markup();
+	return $content . gradientthemes_fpe_wishlist_container_markup();
 }
 add_filter( 'the_content', 'gradientthemes_fpe_wishlist_page_content' );
 
@@ -290,7 +290,7 @@ add_action( 'customize_register', 'gradientthemes_fpe_wishlist_compare_customize
 /**
  * Render Wishlist and Compare buttons on the Single Product page (after Add to Cart form).
  */
-function horizon_store_single_product_wishlist_compare_buttons() {
+function gradientthemes_fpe_single_product_wishlist_compare_buttons() {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
@@ -319,7 +319,7 @@ function horizon_store_single_product_wishlist_compare_buttons() {
 	</div>
 	<?php
 }
-add_action( 'woocommerce_single_product_summary', 'horizon_store_single_product_wishlist_compare_buttons', 35 );
+add_action( 'woocommerce_single_product_summary', 'gradientthemes_fpe_single_product_wishlist_compare_buttons', 35 );
 
 /**
  * Render Wishlist table/grid HTML for a given list of product IDs.
@@ -327,7 +327,7 @@ add_action( 'woocommerce_single_product_summary', 'horizon_store_single_product_
  * @param int[] $ids Validated product IDs.
  * @return string HTML markup.
  */
-function horizon_store_render_wishlist_items_html( $ids ) {
+function gradientthemes_fpe_render_wishlist_items_html( $ids ) {
 	$shop_url = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 	if ( ! $shop_url ) {
 		$shop_url = home_url( '/' );
@@ -359,7 +359,7 @@ function horizon_store_render_wishlist_items_html( $ids ) {
 	}
 
 	if ( empty( $products ) ) {
-		return horizon_store_render_wishlist_items_html( array() );
+		return gradientthemes_fpe_render_wishlist_items_html( array() );
 	}
 
 	ob_start();
@@ -451,7 +451,7 @@ function horizon_store_render_wishlist_items_html( $ids ) {
 /**
  * AJAX Handler: Sync wishlist (merge or update for logged-in user, or validate IDs for guest).
  */
-function horizon_store_ajax_wishlist_sync() {
+function gradientthemes_fpe_ajax_wishlist_sync() {
 	check_ajax_referer( 'horizon_store_wc_nonce', 'nonce' );
 
 	if ( ! class_exists( 'WooCommerce' ) ) {
@@ -460,18 +460,18 @@ function horizon_store_ajax_wishlist_sync() {
 
 	$mode       = isset( $_POST['mode'] ) ? sanitize_key( wp_unslash( $_POST['mode'] ) ) : 'set';
 	$raw_ids    = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-	$client_ids = horizon_store_sanitize_product_ids( $raw_ids );
+	$client_ids = gradientthemes_fpe_sanitize_product_ids( $raw_ids );
 
 	if ( is_user_logged_in() ) {
 		$user_id  = get_current_user_id();
-		$user_ids = horizon_store_get_user_wishlist( $user_id );
+		$user_ids = gradientthemes_fpe_get_user_wishlist( $user_id );
 
 		if ( 'merge' === $mode ) {
 			$final_ids = array_values( array_unique( array_merge( $user_ids, $client_ids ) ) );
 		} else {
 			$final_ids = $client_ids;
 		}
-		$final_ids = horizon_store_save_user_wishlist( $user_id, $final_ids );
+		$final_ids = gradientthemes_fpe_save_user_wishlist( $user_id, $final_ids );
 	} else {
 		$final_ids = $client_ids;
 	}
@@ -483,13 +483,41 @@ function horizon_store_ajax_wishlist_sync() {
 		)
 	);
 }
-add_action( 'wp_ajax_horizon_store_wishlist_sync', 'horizon_store_ajax_wishlist_sync' );
-add_action( 'wp_ajax_nopriv_horizon_store_wishlist_sync', 'horizon_store_ajax_wishlist_sync' );
+add_action( 'wp_ajax_gradientthemes_fpe_wishlist_sync', 'gradientthemes_fpe_ajax_wishlist_sync' );
+add_action( 'wp_ajax_nopriv_gradientthemes_fpe_wishlist_sync', 'gradientthemes_fpe_ajax_wishlist_sync' );
 
 /**
- * AJAX Handler: Render the Wishlist page HTML for the current product IDs.
+ * Build compact preview item metadata for the header Wishlist hover popup.
+ *
+ * @param int[] $ids Validated product IDs.
+ * @return array
  */
-function horizon_store_ajax_wishlist_load() {
+function gradientthemes_fpe_get_wishlist_preview_items( $ids ) {
+	$items = array();
+	foreach ( $ids as $id ) {
+		$product = wc_get_product( $id );
+		if ( ! $product || ! $product->is_visible() || 'publish' !== get_post_status( $product->get_id() ) ) {
+			continue;
+		}
+		$image_id  = $product->get_image_id();
+		$thumb_url = $image_id ? wp_get_attachment_image_url( $image_id, 'woocommerce_gallery_thumbnail' ) : wc_placeholder_img_src( 'woocommerce_gallery_thumbnail' );
+		$items[]   = array(
+			'id'       => $product->get_id(),
+			'name'     => $product->get_name(),
+			'url'      => $product->get_permalink(),
+			'thumb'    => esc_url_raw( $thumb_url ),
+			'price'    => wp_kses_post( $product->get_price_html() ),
+			'in_stock' => (bool) $product->is_in_stock(),
+			'simple'   => (bool) ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ),
+		);
+	}
+	return $items;
+}
+
+/**
+ * AJAX Handler: Load Wishlist hover popup preview items.
+ */
+function gradientthemes_fpe_ajax_wishlist_preview() {
 	check_ajax_referer( 'horizon_store_wc_nonce', 'nonce' );
 
 	if ( ! class_exists( 'WooCommerce' ) ) {
@@ -497,17 +525,48 @@ function horizon_store_ajax_wishlist_load() {
 	}
 
 	$raw_ids    = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-	$client_ids = horizon_store_sanitize_product_ids( $raw_ids );
+	$client_ids = gradientthemes_fpe_sanitize_product_ids( $raw_ids );
+
+	if ( is_user_logged_in() ) {
+		$user_ids = gradientthemes_fpe_get_user_wishlist( get_current_user_id() );
+		$ids      = gradientthemes_fpe_sanitize_product_ids( array_values( array_unique( array_merge( $user_ids, $client_ids ) ) ) );
+	} else {
+		$ids = $client_ids;
+	}
+
+	wp_send_json_success(
+		array(
+			'ids'   => $ids,
+			'count' => count( $ids ),
+			'items' => gradientthemes_fpe_get_wishlist_preview_items( $ids ),
+		)
+	);
+}
+add_action( 'wp_ajax_gradientthemes_fpe_wishlist_preview', 'gradientthemes_fpe_ajax_wishlist_preview' );
+add_action( 'wp_ajax_nopriv_gradientthemes_fpe_wishlist_preview', 'gradientthemes_fpe_ajax_wishlist_preview' );
+
+/**
+ * AJAX Handler: Render the Wishlist page HTML for the current product IDs.
+ */
+function gradientthemes_fpe_ajax_wishlist_load() {
+	check_ajax_referer( 'horizon_store_wc_nonce', 'nonce' );
+
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		wp_send_json_error();
+	}
+
+	$raw_ids    = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$client_ids = gradientthemes_fpe_sanitize_product_ids( $raw_ids );
 
 	if ( is_user_logged_in() ) {
 		$user_id  = get_current_user_id();
 		$mode     = isset( $_POST['mode'] ) ? sanitize_key( wp_unslash( $_POST['mode'] ) ) : 'merge';
-		$user_ids = horizon_store_get_user_wishlist( $user_id );
+		$user_ids = gradientthemes_fpe_get_user_wishlist( $user_id );
 		if ( 'merge' === $mode ) {
 			$ids = array_values( array_unique( array_merge( $user_ids, $client_ids ) ) );
-			$ids = horizon_store_save_user_wishlist( $user_id, $ids );
+			$ids = gradientthemes_fpe_save_user_wishlist( $user_id, $ids );
 		} else {
-			$ids = horizon_store_save_user_wishlist( $user_id, $client_ids );
+			$ids = gradientthemes_fpe_save_user_wishlist( $user_id, $client_ids );
 		}
 	} else {
 		$ids = $client_ids;
@@ -517,17 +576,17 @@ function horizon_store_ajax_wishlist_load() {
 		array(
 			'ids'   => $ids,
 			'count' => count( $ids ),
-			'html'  => horizon_store_render_wishlist_items_html( $ids ),
+			'html'  => gradientthemes_fpe_render_wishlist_items_html( $ids ),
 		)
 	);
 }
-add_action( 'wp_ajax_horizon_store_wishlist_load', 'horizon_store_ajax_wishlist_load' );
-add_action( 'wp_ajax_nopriv_horizon_store_wishlist_load', 'horizon_store_ajax_wishlist_load' );
+add_action( 'wp_ajax_gradientthemes_fpe_wishlist_load', 'gradientthemes_fpe_ajax_wishlist_load' );
+add_action( 'wp_ajax_nopriv_gradientthemes_fpe_wishlist_load', 'gradientthemes_fpe_ajax_wishlist_load' );
 
 /**
  * AJAX Handler: "Add All to Cart" from Wishlist.
  */
-function horizon_store_ajax_wishlist_add_all() {
+function gradientthemes_fpe_ajax_wishlist_add_all() {
 	check_ajax_referer( 'horizon_store_wc_nonce', 'nonce' );
 
 	if ( ! class_exists( 'WooCommerce' ) || ! WC()->cart ) {
@@ -535,7 +594,7 @@ function horizon_store_ajax_wishlist_add_all() {
 	}
 
 	$raw_ids = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-	$ids     = horizon_store_sanitize_product_ids( $raw_ids );
+	$ids     = gradientthemes_fpe_sanitize_product_ids( $raw_ids );
 	$added   = 0;
 
 	foreach ( $ids as $id ) {
@@ -565,13 +624,13 @@ function horizon_store_ajax_wishlist_add_all() {
 		)
 	);
 }
-add_action( 'wp_ajax_horizon_store_wishlist_add_all', 'horizon_store_ajax_wishlist_add_all' );
-add_action( 'wp_ajax_nopriv_horizon_store_wishlist_add_all', 'horizon_store_ajax_wishlist_add_all' );
+add_action( 'wp_ajax_gradientthemes_fpe_wishlist_add_all', 'gradientthemes_fpe_ajax_wishlist_add_all' );
+add_action( 'wp_ajax_nopriv_gradientthemes_fpe_wishlist_add_all', 'gradientthemes_fpe_ajax_wishlist_add_all' );
 
 /**
  * Enqueue front-end Wishlist & Compare assets from the plugin directory.
  */
-function horizon_store_wishlist_compare_assets() {
+function gradientthemes_fpe_wishlist_compare_assets() {
 	if ( is_admin() || ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
@@ -604,7 +663,7 @@ function horizon_store_wishlist_compare_assets() {
 			true
 		);
 
-		$user_wishlist = is_user_logged_in() ? horizon_store_get_user_wishlist() : array();
+		$user_wishlist = is_user_logged_in() ? gradientthemes_fpe_get_user_wishlist() : array();
 
 		wp_localize_script(
 			'horizon-store-wishlist-compare',
@@ -614,60 +673,57 @@ function horizon_store_wishlist_compare_assets() {
 				'nonce'           => wp_create_nonce( 'horizon_store_wc_nonce' ),
 				'isLoggedIn'      => is_user_logged_in(),
 				'serverWishlist'  => $user_wishlist,
-				'wishlistPageUrl' => esc_url( horizon_store_get_wishlist_page_url() ),
-				'comparePageUrl'  => esc_url( function_exists( 'horizon_store_get_compare_page_url' ) ? horizon_store_get_compare_page_url() : home_url( '/compare/' ) ),
+				'wishlistPageUrl' => esc_url( gradientthemes_fpe_get_wishlist_page_url() ),
+				'comparePageUrl'  => esc_url( function_exists( 'gradientthemes_fpe_get_compare_page_url' ) ? gradientthemes_fpe_get_compare_page_url() : home_url( '/compare/' ) ),
 				'shopUrl'         => esc_url( wc_get_page_permalink( 'shop' ) ?: home_url( '/' ) ),
-				'compareMax'      => defined( 'HORIZON_STORE_COMPARE_MAX' ) ? HORIZON_STORE_COMPARE_MAX : 10,
+				'compareMax'      => defined( 'GRADIENTTHEMES_FPE_COMPARE_MAX' ) ? GRADIENTTHEMES_FPE_COMPARE_MAX : 10,
 				'i18n'            => array(
-					'addWishlist'     => __( 'Add to wishlist', 'gradientthemes-frontpage-elements' ),
-					'removeWishlist'  => __( 'Remove from wishlist', 'gradientthemes-frontpage-elements' ),
-					'inWishlist'      => __( 'In Wishlist', 'gradientthemes-frontpage-elements' ),
-					'addWishlistText' => __( 'Add to Wishlist', 'gradientthemes-frontpage-elements' ),
-					'addedWishlist'   => __( 'Added to wishlist', 'gradientthemes-frontpage-elements' ),
-					'removedWishlist' => __( 'Removed', 'gradientthemes-frontpage-elements' ),
-					'addCompare'      => __( 'Add to compare', 'gradientthemes-frontpage-elements' ),
-					'removeCompare'   => __( 'Remove from compare', 'gradientthemes-frontpage-elements' ),
-					'inCompare'       => __( 'In Compare', 'gradientthemes-frontpage-elements' ),
-					'addCompareText'  => __( 'Compare', 'gradientthemes-frontpage-elements' ),
-					'addedCompare'    => __( 'Added to compare', 'gradientthemes-frontpage-elements' ),
-					'removedCompare'  => __( 'Removed from compare', 'gradientthemes-frontpage-elements' ),
-					'compareLimit'    => __( 'You can compare up to 10 products', 'gradientthemes-frontpage-elements' ),
-					'compareNow'      => __( 'Compare now', 'gradientthemes-frontpage-elements' ),
-					'clearAll'        => __( 'Clear all', 'gradientthemes-frontpage-elements' ),
-					'compareBarTitle' => __( 'Compare Products', 'gradientthemes-frontpage-elements' ),
-					'error'           => __( 'Something went wrong. Please try again.', 'gradientthemes-frontpage-elements' ),
+					'addWishlist'        => __( 'Add to wishlist', 'gradientthemes-frontpage-elements' ),
+					'removeWishlist'     => __( 'Remove from wishlist', 'gradientthemes-frontpage-elements' ),
+					'inWishlist'         => __( 'In Wishlist', 'gradientthemes-frontpage-elements' ),
+					'addWishlistText'    => __( 'Add to Wishlist', 'gradientthemes-frontpage-elements' ),
+					'addedWishlist'      => __( 'Added to wishlist', 'gradientthemes-frontpage-elements' ),
+					'removedWishlist'    => __( 'Removed', 'gradientthemes-frontpage-elements' ),
+					'addCompare'         => __( 'Add to compare', 'gradientthemes-frontpage-elements' ),
+					'removeCompare'      => __( 'Remove from compare', 'gradientthemes-frontpage-elements' ),
+					'inCompare'          => __( 'In Compare', 'gradientthemes-frontpage-elements' ),
+					'addCompareText'     => __( 'Compare', 'gradientthemes-frontpage-elements' ),
+					'addedCompare'       => __( 'Added to compare', 'gradientthemes-frontpage-elements' ),
+					'removedCompare'     => __( 'Removed from compare', 'gradientthemes-frontpage-elements' ),
+					'compareLimit'       => __( 'You can compare up to 10 products', 'gradientthemes-frontpage-elements' ),
+					'compareNow'         => __( 'Compare now', 'gradientthemes-frontpage-elements' ),
+					'clearAll'           => __( 'Clear all', 'gradientthemes-frontpage-elements' ),
+					'wishlistTitle'      => __( 'Your Wishlist', 'gradientthemes-frontpage-elements' ),
+					'compareTitle'       => __( 'Compare Products', 'gradientthemes-frontpage-elements' ),
+					'emptyWishlistTitle' => __( 'Your wishlist is empty', 'gradientthemes-frontpage-elements' ),
+					'emptyWishlistText'  => __( 'Save products you love to find them here anytime.', 'gradientthemes-frontpage-elements' ),
+					'emptyCompareTitle'  => __( 'No products to compare', 'gradientthemes-frontpage-elements' ),
+					'emptyCompareText'   => __( 'Add products to compare features side by side.', 'gradientthemes-frontpage-elements' ),
+					'viewWishlist'       => __( 'View Wishlist', 'gradientthemes-frontpage-elements' ),
+					'addAllToCart'       => __( 'Add All to Cart', 'gradientthemes-frontpage-elements' ),
+					'browseProducts'     => __( 'Browse Products', 'gradientthemes-frontpage-elements' ),
+					'compareHintOne'     => __( 'Add 1 more product to compare side by side.', 'gradientthemes-frontpage-elements' ),
+					'inStock'            => __( 'In Stock', 'gradientthemes-frontpage-elements' ),
+					'outOfStock'         => __( 'Out of Stock', 'gradientthemes-frontpage-elements' ),
+					'loading'            => __( 'Loading…', 'gradientthemes-frontpage-elements' ),
+					'removeItem'         => __( 'Remove item', 'gradientthemes-frontpage-elements' ),
+					'error'              => __( 'Something went wrong. Please try again.', 'gradientthemes-frontpage-elements' ),
 				),
 			)
 		);
 	}
 }
-add_action( 'wp_enqueue_scripts', 'horizon_store_wishlist_compare_assets', 25 );
+add_action( 'wp_enqueue_scripts', 'gradientthemes_fpe_wishlist_compare_assets', 25 );
 
 /**
- * Output accessible toast notification container & floating compare bar mount in wp_footer.
+ * Output accessible toast notification container in wp_footer.
  */
-function horizon_store_wishlist_compare_footer_ui() {
+function gradientthemes_fpe_wishlist_compare_footer_ui() {
 	if ( is_admin() || ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
-	$compare_url = function_exists( 'horizon_store_get_compare_page_url' ) ? horizon_store_get_compare_page_url() : home_url( '/compare/' );
 	?>
 	<div id="tb-wc-toast-region" class="tb-wc-toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
-
-	<aside id="tb-compare-bar" class="tb-compare-bar" aria-label="<?php echo esc_attr__( 'Product Comparison Bar', 'gradientthemes-frontpage-elements' ); ?>" aria-hidden="true" hidden>
-		<div class="tb-container tb-compare-bar__inner">
-			<div class="tb-compare-bar__info">
-				<span class="tb-compare-bar__icon" aria-hidden="true"><?php echo wp_kses( gradientthemes_fpe_wc_icon( 'compare' ), gradientthemes_fpe_svg_allowed_html() ); ?></span>
-				<span class="tb-compare-bar__title"><?php echo esc_html__( 'Compare', 'gradientthemes-frontpage-elements' ); ?> (<span class="tb-compare-bar__count">0</span>)</span>
-			</div>
-			<div class="tb-compare-bar__thumbs" role="list"></div>
-			<div class="tb-compare-bar__actions">
-				<button type="button" class="tb-reset-btn tb-compare-bar__clear"><?php echo esc_html__( 'Clear all', 'gradientthemes-frontpage-elements' ); ?></button>
-				<a href="<?php echo esc_url( $compare_url ); ?>" class="button tb-btn tb-btn-primary tb-compare-bar__btn"><?php echo esc_html__( 'Compare now', 'gradientthemes-frontpage-elements' ); ?></a>
-				<button type="button" class="tb-reset-btn tb-compare-bar__dismiss" aria-label="<?php echo esc_attr__( 'Close comparison bar', 'gradientthemes-frontpage-elements' ); ?>" title="<?php echo esc_attr__( 'Close', 'gradientthemes-frontpage-elements' ); ?>"><?php echo wp_kses( gradientthemes_fpe_wc_icon( 'close' ), gradientthemes_fpe_svg_allowed_html() ); ?></button>
-			</div>
-		</div>
-	</aside>
 	<?php
 }
-add_action( 'wp_footer', 'horizon_store_wishlist_compare_footer_ui', 20 );
+add_action( 'wp_footer', 'gradientthemes_fpe_wishlist_compare_footer_ui', 20 );

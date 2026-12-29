@@ -130,14 +130,6 @@
 		}
 
 		var dismissed = false;
-		try {
-			dismissed = '1' === window.sessionStorage.getItem( 'tb_sticky_atc_dismissed' );
-		} catch ( e ) {
-			dismissed = false;
-		}
-		if ( dismissed ) {
-			return;
-		}
 
 		function setVisible( show ) {
 			if ( dismissed ) {
@@ -152,11 +144,6 @@
 			dismissBtn.addEventListener( 'click', function () {
 				dismissed = true;
 				setVisible( false );
-				try {
-					window.sessionStorage.setItem( 'tb_sticky_atc_dismissed', '1' );
-				} catch ( e ) {
-					/* ignore */
-				}
 			} );
 		}
 
@@ -366,7 +353,7 @@
 		}
 
 		var body = new FormData();
-		body.append( 'action', 'horizon_store_recent_products' );
+		body.append( 'action', 'gradientthemes_fpe_recent_products' );
 		body.append( 'nonce', cfg.nonce );
 		body.append( 'ids', JSON.stringify( toShow.slice( 0, MAX_ITEMS ) ) );
 

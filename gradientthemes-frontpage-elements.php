@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Gradientthemes Front Page Elements
  * Description:       Companion plugin for Horizon Store adding customizable front-page sections, WooCommerce Wishlist & Compare, Product Page options, Social Share, Top Sales Banner, Newsletter tools, and Starter Demo Import.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 5.8
  * Requires PHP:      7.0
  * Author:            gradientthemes
@@ -18,7 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'GRADIENTTHEMES_FPE_VERSION' ) ) {
-	define( 'GRADIENTTHEMES_FPE_VERSION', '1.0.2' );
+	$gradientthemes_fpe_data = get_file_data( __FILE__, array( 'Version' => 'Version' ) );
+	define( 'GRADIENTTHEMES_FPE_VERSION', ! empty( $gradientthemes_fpe_data['Version'] ) ? $gradientthemes_fpe_data['Version'] : '1.0.0' );
 }
 if ( ! defined( 'GRADIENTTHEMES_FPE_DIR' ) ) {
 	define( 'GRADIENTTHEMES_FPE_DIR', plugin_dir_path( __FILE__ ) );
@@ -354,25 +355,6 @@ function gradientthemes_fpe_ensure_panel( $wpc ) {
 add_action( 'customize_register', 'gradientthemes_fpe_ensure_panel', 15 );
 
 /**
- * Hide duplicate outer partial shortcut buttons in Customizer preview.
- */
-function gradientthemes_fpe_customize_preview_css() {
-	if ( ! is_customize_preview() ) {
-		return;
-	}
-	?>
-	<style id="gradientthemes-frontpage-elements-partial-shortcut-css">
-		.tb-home #tb-team-partial > .customize-partial-edit-shortcut,
-		.tb-home #tb-services-partial > .customize-partial-edit-shortcut,
-		.tb-home #tb-testimonials-partial > .customize-partial-edit-shortcut {
-			display: none !important;
-		}
-	</style>
-	<?php
-}
-add_action( 'wp_head', 'gradientthemes_fpe_customize_preview_css', 100 );
-
-/**
  * Enhance all Customizer range controls with a live value badge and small reset-to-default button.
  */
 function gradientthemes_fpe_customizer_range_assets() {
@@ -448,6 +430,9 @@ function gradientthemes_fpe_filter_home_sections( $sections ) {
 		return $result;
 	};
 
+	if ( ! in_array( 'theme-hero', $sections, true ) ) {
+		$sections = $insert_after( $sections, 'hero-slider', array( 'theme-hero' ) );
+	}
 	if ( ! in_array( 'services', $sections, true ) ) {
 		$sections = $insert_after( $sections, 'hero-slider', array( 'services' ) );
 	}
@@ -459,7 +444,15 @@ function gradientthemes_fpe_filter_home_sections( $sections ) {
 	}
 	if ( ! in_array( 'team', $sections, true ) || ! in_array( 'testimonials', $sections, true ) ) {
 		$anchor   = in_array( 'product-section-3', $sections, true ) ? 'product-section-3' : 'banner-2';
-		$sections = $insert_after( $sections, $anchor, array( 'team', 'testimonials' ) );
+		$sections = $insert_after( $sections, $anchor, array( 'cta', 'team', 'testimonials' ) );
+	}
+	if ( ! in_array( 'cta', $sections, true ) ) {
+		$idx = array_search( 'team', $sections, true );
+		if ( false !== $idx ) {
+			array_splice( $sections, (int) $idx, 0, array( 'cta' ) );
+		} else {
+			$sections[] = 'cta';
+		}
 	}
 	if ( ! in_array( 'faq', $sections, true ) ) {
 		$sections = $insert_after( $sections, 'blog', array( 'faq' ) );
@@ -505,6 +498,9 @@ function gradientthemes_fpe_filter_home_sections_registry( $sections ) {
 		return $result;
 	};
 
+	if ( ! array_key_exists( 'theme-hero', $sections ) ) {
+		$sections = $insert_after( $sections, 'hero-slider', array( 'theme-hero' => __( 'Hero Section', 'gradientthemes-frontpage-elements' ) ) );
+	}
 	if ( ! array_key_exists( 'services', $sections ) ) {
 		$sections = $insert_after( $sections, 'hero-slider', array( 'services' => __( 'Services (Store Benefits)', 'gradientthemes-frontpage-elements' ) ) );
 	}
@@ -520,10 +516,26 @@ function gradientthemes_fpe_filter_home_sections_registry( $sections ) {
 			$sections,
 			$anchor,
 			array(
+				'cta'          => __( 'Call-to-Action (CTA)', 'gradientthemes-frontpage-elements' ),
 				'team'         => __( 'Our Team', 'gradientthemes-frontpage-elements' ),
 				'testimonials' => __( 'Testimonials', 'gradientthemes-frontpage-elements' ),
 			)
 		);
+	}
+	if ( ! array_key_exists( 'cta', $sections ) ) {
+		$rebuilt = array();
+		$placed  = false;
+		foreach ( $sections as $key => $label ) {
+			if ( 'team' === $key && ! $placed ) {
+				$rebuilt['cta'] = __( 'Call-to-Action (CTA)', 'gradientthemes-frontpage-elements' );
+				$placed         = true;
+			}
+			$rebuilt[ $key ] = $label;
+		}
+		if ( ! $placed ) {
+			$rebuilt['cta'] = __( 'Call-to-Action (CTA)', 'gradientthemes-frontpage-elements' );
+		}
+		$sections = $rebuilt;
 	}
 	if ( ! array_key_exists( 'faq', $sections ) ) {
 		$sections = $insert_after( $sections, 'blog', array( 'faq' => __( 'FAQ (Questions & Answers)', 'gradientthemes-frontpage-elements' ) ) );
@@ -573,6 +585,18 @@ function gradientthemes_fpe_render_faq_template() {
 add_action( 'horizon_store_home_section_faq', 'gradientthemes_fpe_render_faq_template' );
 add_action( 'terra_botanica_home_section_faq', 'gradientthemes_fpe_render_faq_template' );
 
+function gradientthemes_fpe_render_cta_template() {
+	gradientthemes_fpe_load_template( 'cta' );
+}
+add_action( 'horizon_store_home_section_cta', 'gradientthemes_fpe_render_cta_template' );
+add_action( 'terra_botanica_home_section_cta', 'gradientthemes_fpe_render_cta_template' );
+
+function gradientthemes_fpe_render_theme_hero_template() {
+	gradientthemes_fpe_load_template( 'theme-hero' );
+}
+add_action( 'horizon_store_home_section_theme-hero', 'gradientthemes_fpe_render_theme_hero_template' );
+add_action( 'terra_botanica_home_section_theme-hero', 'gradientthemes_fpe_render_theme_hero_template' );
+
 /**
  * Shortcodes so sections can also be placed on any page.
  */
@@ -582,13 +606,23 @@ function gradientthemes_fpe_register_shortcodes() {
 		'gradientthemes_fpe_team'         => 'team',
 		'gradientthemes_fpe_testimonials' => 'testimonials',
 		'gradientthemes_fpe_faq'          => 'faq',
+		'gradientthemes_fpe_cta'          => 'cta',
+		'gradientthemes_fpe_theme_hero'   => 'theme-hero',
 	);
 	foreach ( $map as $tag => $slug ) {
 		add_shortcode(
 			$tag,
-			function () use ( $slug ) {
+			function ( $atts = array() ) use ( $slug ) {
+				$args = array( 'shortcode' => true );
+				if ( in_array( $slug, array( 'theme-hero', 'cta' ), true ) && is_array( $atts ) ) {
+					foreach ( array( 'layout', 'align' ) as $attr ) {
+						if ( ! empty( $atts[ $attr ] ) ) {
+							$args[ $attr ] = sanitize_key( $atts[ $attr ] );
+						}
+					}
+				}
 				ob_start();
-				gradientthemes_fpe_load_template( $slug );
+				gradientthemes_fpe_load_template( $slug, $args );
 				return ob_get_clean();
 			}
 		);
@@ -662,12 +696,12 @@ function gradientthemes_fpe_ensure_wc_pages() {
 		array(
 			'slug'    => 'wishlist',
 			'title'   => __( 'Wishlist', 'gradientthemes-frontpage-elements' ),
-			'content' => '[horizon_store_wishlist]',
+			'content' => '[gradientthemes_fpe_wishlist]',
 		),
 		array(
 			'slug'    => 'compare',
 			'title'   => __( 'Compare', 'gradientthemes-frontpage-elements' ),
-			'content' => '[horizon_store_compare]',
+			'content' => '[gradientthemes_fpe_compare]',
 		),
 	);
 
@@ -693,16 +727,120 @@ function gradientthemes_fpe_ensure_wc_pages() {
 }
 
 /**
- * On plugin activation, ensure the Home Sections, Wishlist, and Compare pages exist.
+ * On plugin activation, ensure the Home Sections, Wishlist, and Compare pages exist
+ * and queue a one-time redirect to the Demo Import page.
+ *
+ * @param bool $network_wide Whether the plugin is being activated network-wide.
  */
-function gradientthemes_fpe_activate() {
+function gradientthemes_fpe_activate( $network_wide = false ) {
 	gradientthemes_fpe_ensure_home_page();
 	gradientthemes_fpe_ensure_wc_pages();
 	if ( function_exists( 'gradientthemes_fpe_maybe_create_subscribers_table' ) ) {
 		gradientthemes_fpe_maybe_create_subscribers_table();
 	}
+
+	if ( ! $network_wide && ! wp_doing_ajax() && ! ( defined( 'WP_CLI' ) && WP_CLI ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		set_transient( 'gradientthemes_fpe_activation_redirect', 1, 60 );
+	}
 }
 register_activation_hook( __FILE__, 'gradientthemes_fpe_activate' );
+
+/**
+ * Return the Demo Import admin screen URL.
+ *
+ * @return string
+ */
+function gradientthemes_fpe_get_demo_import_url() {
+	return admin_url( 'themes.php?page=gradientthemes-fpe-demos' );
+}
+
+/**
+ * Determine whether the current request is a non-interactive context that should never redirect.
+ *
+ * @return bool
+ */
+function gradientthemes_fpe_is_non_redirect_request() {
+	return wp_doing_ajax()
+		|| wp_doing_cron()
+		|| is_network_admin()
+		|| ( defined( 'WP_CLI' ) && WP_CLI )
+		|| ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+}
+
+/**
+ * Redirect to Appearance > Demo Import once after single-site plugin activation.
+ */
+function gradientthemes_fpe_maybe_redirect_after_activation() {
+	if ( gradientthemes_fpe_is_non_redirect_request() || ! current_user_can( 'import' ) ) {
+		return;
+	}
+
+	if ( ! get_transient( 'gradientthemes_fpe_activation_redirect' ) ) {
+		return;
+	}
+
+	delete_transient( 'gradientthemes_fpe_activation_redirect' );
+
+	if ( isset( $_GET['activate-multi'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
+
+	if ( isset( $_GET['page'] ) && 'gradientthemes-fpe-demos' === sanitize_key( wp_unslash( $_GET['page'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
+
+	wp_safe_redirect( gradientthemes_fpe_get_demo_import_url() );
+	exit;
+}
+add_action( 'admin_init', 'gradientthemes_fpe_maybe_redirect_after_activation', 1 );
+
+/**
+ * Handle immediate redirect when activated via TGMPA (Appearance > Install Plugins),
+ * which activates plugins inline during page render without issuing an HTTP redirect.
+ *
+ * @param string $plugin       Activated plugin basename.
+ * @param bool   $network_wide Whether the plugin was activated network-wide.
+ */
+function gradientthemes_fpe_redirect_after_tgmpa_activation( $plugin, $network_wide = false ) {
+	if ( plugin_basename( __FILE__ ) !== $plugin || $network_wide ) {
+		return;
+	}
+
+	if ( gradientthemes_fpe_is_non_redirect_request() || ! current_user_can( 'import' ) ) {
+		return;
+	}
+
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( 'tgmpa-install-plugins' !== $page ) {
+		return;
+	}
+
+	$is_single_activate = isset( $_GET['tgmpa-activate'] ) && 'activate-plugin' === sanitize_key( wp_unslash( $_GET['tgmpa-activate'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$is_single_install  = isset( $_GET['tgmpa-install'] ) && 'install-plugin' === sanitize_key( wp_unslash( $_GET['tgmpa-install'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! $is_single_activate && ! $is_single_install ) {
+		return;
+	}
+
+	delete_transient( 'gradientthemes_fpe_activation_redirect' );
+
+	$demo_url = gradientthemes_fpe_get_demo_import_url();
+
+	if ( ! headers_sent() ) {
+		wp_safe_redirect( $demo_url );
+		exit;
+	}
+
+	$print_redirect = static function () use ( $demo_url ) {
+		wp_print_inline_script_tag( 'window.location.replace(' . wp_json_encode( esc_url_raw( $demo_url ) ) . ');' );
+	};
+
+	if ( did_action( 'admin_footer' ) ) {
+		$print_redirect();
+	} else {
+		add_action( 'admin_footer', $print_redirect, 99 );
+	}
+}
+add_action( 'activated_plugin', 'gradientthemes_fpe_redirect_after_tgmpa_activation', 99, 2 );
 
 /**
  * Also ensure Wishlist and Compare pages exist when switching to a compatible theme
@@ -763,7 +901,7 @@ function gradientthemes_fpe_yith_migration_admin_notice() {
 		return;
 	}
 
-	if ( get_option( 'horizon_store_yith_migration_notice_dismissed' ) ) {
+	if ( get_option( 'gradientthemes_fpe_yith_migration_notice_dismissed' ) ) {
 		return;
 	}
 
@@ -774,8 +912,8 @@ function gradientthemes_fpe_yith_migration_admin_notice() {
 
 	$theme_name   = wp_get_theme()->get( 'Name' );
 	$dismiss_url  = wp_nonce_url(
-		add_query_arg( 'horizon_store_dismiss_yith_notice', '1' ),
-		'horizon_store_dismiss_yith_notice'
+		add_query_arg( 'gradientthemes_fpe_dismiss_yith_notice', '1' ),
+		'gradientthemes_fpe_dismiss_yith_notice'
 	);
 	$plugin_names = implode( ', ', array_values( $active_yith ) );
 	?>
@@ -815,10 +953,10 @@ function gradientthemes_fpe_handle_yith_notice_dismiss() {
 		return;
 	}
 
-	if ( ! empty( $_GET['horizon_store_dismiss_yith_notice'] ) ) {
-		check_admin_referer( 'horizon_store_dismiss_yith_notice' );
-		update_option( 'horizon_store_yith_migration_notice_dismissed', 1 );
-		wp_safe_redirect( remove_query_arg( array( 'horizon_store_dismiss_yith_notice', '_wpnonce' ) ) );
+	if ( ! empty( $_GET['gradientthemes_fpe_dismiss_yith_notice'] ) ) {
+		check_admin_referer( 'gradientthemes_fpe_dismiss_yith_notice' );
+		update_option( 'gradientthemes_fpe_yith_migration_notice_dismissed', 1 );
+		wp_safe_redirect( remove_query_arg( array( 'gradientthemes_fpe_dismiss_yith_notice', '_wpnonce' ) ) );
 		exit;
 	}
 }
@@ -828,10 +966,12 @@ add_action( 'admin_init', 'gradientthemes_fpe_handle_yith_notice_dismiss' );
  * Load section modules.
  */
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/home-hero-banners.php';
+require_once GRADIENTTHEMES_FPE_DIR . 'inc/home-theme-hero.php';
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/home-services.php';
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/home-team.php';
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/home-testimonials.php';
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/home-faq.php';
+require_once GRADIENTTHEMES_FPE_DIR . 'inc/home-cta.php';
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/hero-slide-meta.php';
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/newsletter-subscribers.php';
 require_once GRADIENTTHEMES_FPE_DIR . 'inc/top-sales-banner.php';

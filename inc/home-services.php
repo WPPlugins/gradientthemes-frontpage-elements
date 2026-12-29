@@ -33,14 +33,8 @@ function gradientthemes_fpe_svc_defaults() {
 		'hover'            => 'lift',
 		'container_radius' => 99,
 		'bg_color'         => '',
-		'container_bg'     => '',
-		'icon_color'       => '',
-		'icon_bg'          => '',
-		'title_color'      => '',
-		'text_color'       => '',
 		'card_bg'          => '',
-		'card_border'      => '',
-		'divider_color'    => '',
+		'text_color'       => '',
 		'padding_top'      => 36,
 		'padding_bottom'   => 36,
 	);
@@ -518,15 +512,9 @@ function gradientthemes_fpe_svc_customize_register( $wpc ) {
 
 	// Colors.
 	$colors = array(
-		'container_bg'  => __( 'Container Background', 'gradientthemes-frontpage-elements' ),
-		'bg_color'      => __( 'Section Background', 'gradientthemes-frontpage-elements' ),
-		'icon_color'    => __( 'Icon', 'gradientthemes-frontpage-elements' ),
-		'icon_bg'       => __( 'Icon Background', 'gradientthemes-frontpage-elements' ),
-		'title_color'   => __( 'Title', 'gradientthemes-frontpage-elements' ),
-		'text_color'    => __( 'Text', 'gradientthemes-frontpage-elements' ),
-		'card_bg'       => __( 'Card Background', 'gradientthemes-frontpage-elements' ),
-		'card_border'   => __( 'Card Border', 'gradientthemes-frontpage-elements' ),
-		'divider_color' => __( 'Divider', 'gradientthemes-frontpage-elements' ),
+		'bg_color'   => __( 'Section Background', 'gradientthemes-frontpage-elements' ),
+		'card_bg'    => __( 'Card Background', 'gradientthemes-frontpage-elements' ),
+		'text_color' => __( 'Text Color', 'gradientthemes-frontpage-elements' ),
 	);
 	foreach ( $colors as $key => $label ) {
 		$id = 'tb_hs_svc_' . $key;
@@ -545,7 +533,7 @@ function gradientthemes_fpe_svc_customize_register( $wpc ) {
 				array(
 					'section'     => $s,
 					'label'       => $label,
-					'description' => 'container_bg' === $key ? __( 'Leave colors empty to use the theme defaults (Primary Color container with creamy white text).', 'gradientthemes-frontpage-elements' ) : '',
+					'description' => 'bg_color' === $key ? __( 'Leave colors empty to use the theme defaults.', 'gradientthemes-frontpage-elements' ) : '',
 				)
 			)
 		);
@@ -572,16 +560,26 @@ function gradientthemes_fpe_svc_customize_register( $wpc ) {
 	}
 
 	if ( isset( $wpc->selective_refresh ) ) {
-		$wpc->selective_refresh->add_partial(
-			'tb_home_services_render',
-			array(
-				'selector'            => '#tb-services-partial',
-				'settings'            => gradientthemes_fpe_svc_setting_ids(),
-				'container_inclusive' => false,
-				'render_callback'     => 'gradientthemes_fpe_svc_render',
-				'fallback_refresh'    => true,
+		$partial_settings = array_values(
+			array_filter(
+				gradientthemes_fpe_svc_setting_ids(),
+				static function ( $setting_id ) use ( $wpc ) {
+					return null !== $wpc->get_setting( $setting_id );
+				}
 			)
 		);
+		if ( ! empty( $partial_settings ) ) {
+			$wpc->selective_refresh->add_partial(
+				'tb_home_services_render',
+				array(
+					'selector'            => '#tb-services-partial',
+					'settings'            => $partial_settings,
+					'container_inclusive' => false,
+					'render_callback'     => 'gradientthemes_fpe_svc_render',
+					'fallback_refresh'    => true,
+				)
+			);
+		}
 	}
 }
 add_action( 'customize_register', 'gradientthemes_fpe_svc_customize_register', 25 );

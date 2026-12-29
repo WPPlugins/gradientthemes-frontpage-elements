@@ -43,15 +43,9 @@ if ( $gradientthemes_fpe_bg_url ) {
 	$gradientthemes_fpe_vars['--tb-testi-ov-alpha'] = (string) $gradientthemes_fpe_ov_alpha;
 }
 foreach ( array(
-	'bg_color'    => '--tb-testi-bg',
-	'card_bg'     => '--tb-testi-card-bg',
-	'card_border' => '--tb-testi-card-border',
-	'quote_color' => '--tb-testi-quote',
-	'name_color'  => '--tb-testi-name',
-	'role_color'  => '--tb-testi-role',
-	'star_color'  => '--tb-testi-star',
-	'icon_color'  => '--tb-testi-icon',
-	'nav_color'   => '--tb-testi-nav',
+	'bg_color'   => '--tb-testi-bg',
+	'card_bg'    => '--tb-testi-card-bg',
+	'text_color' => '--tb-testi-text',
 ) as $gradientthemes_fpe_key => $gradientthemes_fpe_var ) {
 	$gradientthemes_fpe_hex = sanitize_hex_color( gradientthemes_fpe_testi( $gradientthemes_fpe_key ) );
 	if ( $gradientthemes_fpe_hex ) {

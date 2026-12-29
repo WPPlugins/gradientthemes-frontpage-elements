@@ -2166,8 +2166,9 @@ function gradientthemes_fpe_ajax_import_demo_step() {
 add_action( 'wp_ajax_gradientthemes_fpe_import_demo_step', 'gradientthemes_fpe_ajax_import_demo_step' );
 
 /**
- * Export the current WordPress site (content, bundled Media Library images, Customizer options,
- * menus, and widgets) as a portable, ready-to-import Demo .zip archive.
+ * Export the current WordPress site (content, Media Library image URLs, Customizer options,
+ * menus, and widgets) as a lightweight, WordPress.org-compliant Demo .zip archive.
+ * Images are referenced by their live URL (`guid`) and downloaded on-demand during import.
  */
 function gradientthemes_fpe_handle_export_demo_zip() {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -2330,38 +2331,21 @@ function gradientthemes_fpe_handle_export_demo_zip() {
 		$attachment_ids[ absint( $mid ) ] = true;
 	}
 
-	// 2. Bundle each image file inside `images/` in the ZIP and record it in `content.json`.
-	$used_names = array();
+	// 2. Record each image attachment's live URL (`guid`) in `content.json` (no binary files bundled).
 	foreach ( array_keys( $attachment_ids ) as $att_id ) {
 		$att_post = get_post( $att_id );
 		if ( ! ( $att_post instanceof WP_Post ) || 'attachment' !== $att_post->post_type ) {
 			continue;
 		}
-		$file_on_disk = get_attached_file( $att_id );
-		$att_url      = wp_get_attachment_url( $att_id );
-		$rel_zip_path = '';
-
-		if ( $file_on_disk && is_file( $file_on_disk ) && is_readable( $file_on_disk ) ) {
-			$base = sanitize_file_name( wp_basename( $file_on_disk ) );
-			if ( '' === $base ) {
-				$base = 'image-' . $att_id . '.jpg';
-			}
-			$zip_filename = $base;
-			if ( isset( $used_names[ strtolower( $zip_filename ) ] ) ) {
-				$ext          = pathinfo( $base, PATHINFO_EXTENSION );
-				$stem         = pathinfo( $base, PATHINFO_FILENAME );
-				$zip_filename = $stem . '-' . $att_id . ( $ext ? '.' . $ext : '' );
-			}
-			$used_names[ strtolower( $zip_filename ) ] = true;
-			$rel_zip_path                             = 'images/' . $zip_filename;
-			$zip->addFile( $file_on_disk, $rel_zip_path );
+		$att_url = wp_get_attachment_url( $att_id );
+		if ( ! $att_url ) {
+			continue;
 		}
 
 		$content_data['attachment'][] = array(
 			'post_id'    => (int) $att_id,
 			'post_title' => $att_post->post_title,
-			'file'       => $rel_zip_path,
-			'guid'       => $att_url ? $att_url : '',
+			'guid'       => esc_url_raw( $att_url ),
 		);
 	}
 

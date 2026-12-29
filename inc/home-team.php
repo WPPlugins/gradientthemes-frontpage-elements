@@ -51,13 +51,8 @@ function gradientthemes_fpe_team_defaults() {
 		'show_social'    => true,
 		'show_bio'       => true,
 		'bg_color'       => '',
-		'name_color'     => '',
-		'role_color'     => '',
-		'bio_color'      => '',
-		'icon_color'     => '',
-		'icon_hover'     => '',
 		'card_bg'        => '',
-		'card_border'    => '',
+		'text_color'     => '',
 		'padding_top'    => 36,
 		'padding_bottom' => 36,
 		'autoplay'       => true,
@@ -463,14 +458,9 @@ function gradientthemes_fpe_team_customize_register( $wpc ) {
 
 	// Colors.
 	$colors = array(
-		'bg_color'    => __( 'Section Background', 'gradientthemes-frontpage-elements' ),
-		'name_color'  => __( 'Name', 'gradientthemes-frontpage-elements' ),
-		'role_color'  => __( 'Role', 'gradientthemes-frontpage-elements' ),
-		'bio_color'   => __( 'Bio Text', 'gradientthemes-frontpage-elements' ),
-		'icon_color'  => __( 'Social Icon', 'gradientthemes-frontpage-elements' ),
-		'icon_hover'  => __( 'Social Icon Hover', 'gradientthemes-frontpage-elements' ),
-		'card_bg'     => __( 'Card Background', 'gradientthemes-frontpage-elements' ),
-		'card_border' => __( 'Card Border', 'gradientthemes-frontpage-elements' ),
+		'bg_color'   => __( 'Section Background', 'gradientthemes-frontpage-elements' ),
+		'card_bg'    => __( 'Card Background', 'gradientthemes-frontpage-elements' ),
+		'text_color' => __( 'Text Color', 'gradientthemes-frontpage-elements' ),
 	);
 	foreach ( $colors as $key => $label ) {
 		$id = 'tb_hs_team_' . $key;
@@ -515,18 +505,28 @@ function gradientthemes_fpe_team_customize_register( $wpc ) {
 		);
 	}
 
-	// Selective refresh for every setting.
+	// Selective refresh for every registered setting (missing IDs hide the edit shortcut).
 	if ( isset( $wpc->selective_refresh ) ) {
-		$wpc->selective_refresh->add_partial(
-			'tb_home_team_render',
-			array(
-				'selector'            => '#tb-team-partial',
-				'settings'            => gradientthemes_fpe_team_setting_ids(),
-				'container_inclusive' => false,
-				'render_callback'     => 'gradientthemes_fpe_team_render',
-				'fallback_refresh'    => true,
+		$partial_settings = array_values(
+			array_filter(
+				gradientthemes_fpe_team_setting_ids(),
+				static function ( $setting_id ) use ( $wpc ) {
+					return null !== $wpc->get_setting( $setting_id );
+				}
 			)
 		);
+		if ( ! empty( $partial_settings ) ) {
+			$wpc->selective_refresh->add_partial(
+				'tb_home_team_render',
+				array(
+					'selector'            => '#tb-team-partial',
+					'settings'            => $partial_settings,
+					'container_inclusive' => false,
+					'render_callback'     => 'gradientthemes_fpe_team_render',
+					'fallback_refresh'    => true,
+				)
+			);
+		}
 	}
 }
 add_action( 'customize_register', 'gradientthemes_fpe_team_customize_register', 25 );

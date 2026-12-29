@@ -4,7 +4,7 @@ Tags: front page, woocommerce, demo import, wishlist, compare
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,12 @@ When you explicitly initiate a starter demo import from **Appearance > Demo Impo
 3. Navigate to **Appearance > Customize > Home Sections** to configure front-page sections, or **Appearance > Demo Import** to import a starter demo.
 
 == Changelog ==
+
+= 1.0.3 =
+* Added Hero Section with 3 layouts, text alignment, uppercase/italic toggles, image:content ratio, top/bottom image float, parallax background, overlay control, and Customizer partial edit buttons.
+* Added Call-to-Action (CTA) section positioned before Our Team with 3 layouts, buttons:content ratio, background image/parallax, colors, and Customizer partial edit buttons.
+* Read `GRADIENTTHEMES_FPE_VERSION` automatically from the plugin header via `get_file_data()`.
+* Hidden placeholder labels outside Customizer preview and cleaned up Customizer descriptions.
 
 = 1.0.2 =
 * Initial release moving Services, Team, Testimonials, and FAQ sections from the Horizon Store theme into a companion plugin.

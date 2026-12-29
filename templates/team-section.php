@@ -35,14 +35,9 @@ $gradientthemes_fpe_vars = array(
 	'--tb-team-pb'   => absint( gradientthemes_fpe_team( 'padding_bottom' ) ) . 'px',
 );
 foreach ( array(
-	'bg_color'    => '--tb-team-bg',
-	'name_color'  => '--tb-team-name',
-	'role_color'  => '--tb-team-role',
-	'bio_color'   => '--tb-team-bio',
-	'icon_color'  => '--tb-team-icon',
-	'icon_hover'  => '--tb-team-icon-hover',
-	'card_bg'     => '--tb-team-card-bg',
-	'card_border' => '--tb-team-card-border',
+	'bg_color'   => '--tb-team-bg',
+	'card_bg'    => '--tb-team-card-bg',
+	'text_color' => '--tb-team-text',
 ) as $gradientthemes_fpe_key => $gradientthemes_fpe_var ) {
 	$gradientthemes_fpe_hex = sanitize_hex_color( gradientthemes_fpe_team( $gradientthemes_fpe_key ) );
 	if ( $gradientthemes_fpe_hex ) {

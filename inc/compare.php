@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'HORIZON_STORE_COMPARE_MAX' ) ) {
-	define( 'HORIZON_STORE_COMPARE_MAX', 10 );
+if ( ! defined( 'GRADIENTTHEMES_FPE_COMPARE_MAX' ) ) {
+	define( 'GRADIENTTHEMES_FPE_COMPARE_MAX', 10 );
 }
 
 /**
@@ -21,7 +21,7 @@ if ( ! defined( 'HORIZON_STORE_COMPARE_MAX' ) ) {
  *
  * @return string
  */
-function horizon_store_get_compare_page_url() {
+function gradientthemes_fpe_get_compare_page_url() {
 	static $cached_url = null;
 	if ( null !== $cached_url ) {
 		return $cached_url;
@@ -52,7 +52,7 @@ function horizon_store_get_compare_page_url() {
  *
  * @return string HTML markup.
  */
-function horizon_store_compare_container_markup() {
+function gradientthemes_fpe_compare_container_markup() {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return '';
 	}
@@ -77,7 +77,7 @@ function horizon_store_compare_container_markup() {
 	<?php
 	return ob_get_clean();
 }
-add_shortcode( 'horizon_store_compare', 'horizon_store_compare_container_markup' );
+add_shortcode( 'gradientthemes_fpe_compare', 'gradientthemes_fpe_compare_container_markup' );
 
 /**
  * Automatically inject the Compare container on the "compare" page if the shortcode is not present.
@@ -89,10 +89,10 @@ function gradientthemes_fpe_compare_page_content( $content ) {
 	if ( ! is_page( 'compare' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
-	if ( false !== strpos( $content, 'data-tb-compare-page' ) || has_shortcode( $content, 'horizon_store_compare' ) ) {
+	if ( false !== strpos( $content, 'data-tb-compare-page' ) || has_shortcode( $content, 'gradientthemes_fpe_compare' ) ) {
 		return $content;
 	}
-	return $content . horizon_store_compare_container_markup();
+	return $content . gradientthemes_fpe_compare_container_markup();
 }
 add_filter( 'the_content', 'gradientthemes_fpe_compare_page_content' );
 
@@ -102,7 +102,7 @@ add_filter( 'the_content', 'gradientthemes_fpe_compare_page_content' );
  * @param string[] $values Normalized values.
  * @return bool
  */
-function horizon_store_compare_values_differ( $values ) {
+function gradientthemes_fpe_compare_values_differ( $values ) {
 	if ( count( $values ) < 2 ) {
 		return false;
 	}
@@ -121,7 +121,7 @@ function horizon_store_compare_values_differ( $values ) {
  * @param WC_Product[] $products Products list.
  * @return array
  */
-function horizon_store_collect_compared_attributes( $products ) {
+function gradientthemes_fpe_collect_compared_attributes( $products ) {
 	$all_attributes = array();
 
 	foreach ( $products as $product ) {
@@ -158,7 +158,7 @@ function horizon_store_collect_compared_attributes( $products ) {
  * @param int[] $ids Validated product IDs (max 10).
  * @return string HTML markup.
  */
-function horizon_store_render_compare_table_html( $ids ) {
+function gradientthemes_fpe_render_compare_table_html( $ids ) {
 	$shop_url = class_exists( 'WooCommerce' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 	if ( ! $shop_url ) {
 		$shop_url = home_url( '/' );
@@ -185,6 +185,7 @@ function horizon_store_render_compare_table_html( $ids ) {
 		return ob_get_clean();
 	}
 
+	$show_sku   = (bool) apply_filters( 'gradientthemes_fpe_compare_show_sku', false );
 	$prices     = array();
 	$ratings    = array();
 	$stocks     = array();
@@ -207,9 +208,11 @@ function horizon_store_render_compare_table_html( $ids ) {
 		$descs[ $pid ]      = '' !== trim( wp_strip_all_tags( $short_desc ) )
 			? wp_kses_post( wp_trim_words( wp_strip_all_tags( $short_desc ), 28 ) )
 			: '<span class="tb-compare-na">&mdash;</span>';
-		$skus[ $pid ]       = '' !== (string) $p->get_sku()
-			? esc_html( $p->get_sku() )
-			: '<span class="tb-compare-na">&mdash;</span>';
+		if ( $show_sku ) {
+			$skus[ $pid ] = '' !== (string) $p->get_sku()
+				? esc_html( $p->get_sku() )
+				: '<span class="tb-compare-na">&mdash;</span>';
+		}
 		$weights[ $pid ]    = $p->has_weight()
 			? esc_html( wc_format_weight( $p->get_weight() ) )
 			: '<span class="tb-compare-na">&mdash;</span>';
@@ -219,45 +222,48 @@ function horizon_store_render_compare_table_html( $ids ) {
 			: '<span class="tb-compare-na">&mdash;</span>';
 	}
 
-	$merged_attributes = horizon_store_collect_compared_attributes( $products );
+	$merged_attributes = gradientthemes_fpe_collect_compared_attributes( $products );
 
 	$rows = array(
 		'price'      => array(
 			'label'  => __( 'Price', 'gradientthemes-frontpage-elements' ),
 			'values' => $prices,
-			'diff'   => horizon_store_compare_values_differ( $prices ),
+			'diff'   => gradientthemes_fpe_compare_values_differ( $prices ),
 		),
 		'rating'     => array(
 			'label'  => __( 'Rating', 'gradientthemes-frontpage-elements' ),
 			'values' => $ratings,
-			'diff'   => horizon_store_compare_values_differ( $ratings ),
+			'diff'   => gradientthemes_fpe_compare_values_differ( $ratings ),
 		),
 		'stock'      => array(
 			'label'  => __( 'Stock Status', 'gradientthemes-frontpage-elements' ),
 			'values' => $stocks,
-			'diff'   => horizon_store_compare_values_differ( $stocks ),
+			'diff'   => gradientthemes_fpe_compare_values_differ( $stocks ),
 		),
 		'desc'       => array(
 			'label'  => __( 'Description', 'gradientthemes-frontpage-elements' ),
 			'values' => $descs,
-			'diff'   => horizon_store_compare_values_differ( $descs ),
-		),
-		'sku'        => array(
-			'label'  => __( 'SKU', 'gradientthemes-frontpage-elements' ),
-			'values' => $skus,
-			'diff'   => horizon_store_compare_values_differ( $skus ),
+			'diff'   => gradientthemes_fpe_compare_values_differ( $descs ),
 		),
 		'weight'     => array(
 			'label'  => __( 'Weight', 'gradientthemes-frontpage-elements' ),
 			'values' => $weights,
-			'diff'   => horizon_store_compare_values_differ( $weights ),
+			'diff'   => gradientthemes_fpe_compare_values_differ( $weights ),
 		),
 		'dimensions' => array(
 			'label'  => __( 'Dimensions', 'gradientthemes-frontpage-elements' ),
 			'values' => $dimensions,
-			'diff'   => horizon_store_compare_values_differ( $dimensions ),
+			'diff'   => gradientthemes_fpe_compare_values_differ( $dimensions ),
 		),
 	);
+
+	if ( $show_sku ) {
+		$rows['sku'] = array(
+			'label'  => __( 'SKU', 'gradientthemes-frontpage-elements' ),
+			'values' => $skus,
+			'diff'   => gradientthemes_fpe_compare_values_differ( $skus ),
+		);
+	}
 
 	foreach ( $merged_attributes as $attr_key => $attr_data ) {
 		$attr_values = array();
@@ -270,7 +276,7 @@ function horizon_store_render_compare_table_html( $ids ) {
 		$rows[ 'attr_' . $attr_key ] = array(
 			'label'  => $attr_data['label'],
 			'values' => $attr_values,
-			'diff'   => horizon_store_compare_values_differ( $attr_values ),
+			'diff'   => gradientthemes_fpe_compare_values_differ( $attr_values ),
 		);
 	}
 
@@ -362,12 +368,12 @@ function horizon_store_render_compare_table_html( $ids ) {
 }
 
 /**
- * Build compact JSON items for the floating compare bar (id, name, permalink, thumb).
+ * Build compact JSON items for the Compare hover popup (id, name, url, thumb, price, in_stock).
  *
  * @param int[] $ids Validated product IDs.
  * @return array
  */
-function horizon_store_get_compare_bar_items( $ids ) {
+function gradientthemes_fpe_get_compare_bar_items( $ids ) {
 	$items = array();
 	foreach ( $ids as $id ) {
 		$product = wc_get_product( $id );
@@ -377,19 +383,21 @@ function horizon_store_get_compare_bar_items( $ids ) {
 		$image_id  = $product->get_image_id();
 		$thumb_url = $image_id ? wp_get_attachment_image_url( $image_id, 'woocommerce_gallery_thumbnail' ) : wc_placeholder_img_src( 'woocommerce_gallery_thumbnail' );
 		$items[]   = array(
-			'id'    => $product->get_id(),
-			'name'  => $product->get_name(),
-			'url'   => $product->get_permalink(),
-			'thumb' => esc_url_raw( $thumb_url ),
+			'id'       => $product->get_id(),
+			'name'     => $product->get_name(),
+			'url'      => $product->get_permalink(),
+			'thumb'    => esc_url_raw( $thumb_url ),
+			'price'    => wp_kses_post( $product->get_price_html() ),
+			'in_stock' => (bool) $product->is_in_stock(),
 		);
 	}
 	return $items;
 }
 
 /**
- * AJAX Handler: Load Compare Table HTML & Floating Bar metadata.
+ * AJAX Handler: Load Compare Table HTML & Hover Popup metadata.
  */
-function horizon_store_ajax_compare_load() {
+function gradientthemes_fpe_ajax_compare_load() {
 	check_ajax_referer( 'horizon_store_wc_nonce', 'nonce' );
 
 	if ( ! class_exists( 'WooCommerce' ) ) {
@@ -397,20 +405,20 @@ function horizon_store_ajax_compare_load() {
 	}
 
 	$raw_ids    = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-	$ids        = horizon_store_sanitize_product_ids( $raw_ids, HORIZON_STORE_COMPARE_MAX );
+	$ids        = gradientthemes_fpe_sanitize_product_ids( $raw_ids, GRADIENTTHEMES_FPE_COMPARE_MAX );
 	$need_table = ! empty( $_POST['render_table'] );
 
 	$response = array(
 		'ids'   => $ids,
 		'count' => count( $ids ),
-		'items' => horizon_store_get_compare_bar_items( $ids ),
+		'items' => gradientthemes_fpe_get_compare_bar_items( $ids ),
 	);
 
 	if ( $need_table ) {
-		$response['html'] = horizon_store_render_compare_table_html( $ids );
+		$response['html'] = gradientthemes_fpe_render_compare_table_html( $ids );
 	}
 
 	wp_send_json_success( $response );
 }
-add_action( 'wp_ajax_horizon_store_compare_load', 'horizon_store_ajax_compare_load' );
-add_action( 'wp_ajax_nopriv_horizon_store_compare_load', 'horizon_store_ajax_compare_load' );
+add_action( 'wp_ajax_gradientthemes_fpe_compare_load', 'gradientthemes_fpe_ajax_compare_load' );
+add_action( 'wp_ajax_nopriv_gradientthemes_fpe_compare_load', 'gradientthemes_fpe_ajax_compare_load' );
